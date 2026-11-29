@@ -24,9 +24,10 @@ export async function getStaticPaths() {
   }));
 }
 const { entry } = Astro.props;
+const talos2Report = entry.collection === 'writing' && entry.id === 'talos-2';
 const talosReport =
-  entry.collection === 'writing' &&
-  (entry.id === 'neuromorphic-npu' || entry.id === 'talos-2');
+  (entry.collection === 'writing' && entry.id === 'neuromorphic-npu') ||
+  talos2Report;
 const { Content, headings } = await render(entry);
 const draft = 'draft' in entry.data && entry.data.draft;
 const repoUrl = 'repoUrl' in entry.data ? entry.data.repoUrl : undefined;
@@ -88,7 +89,12 @@ const structuredData = {
       ← All {entry.collection}
     </a>
   </div>
-  <div class:list={['article-opening', { 'talos-opening': talosReport }]}>
+  <div
+    class:list={[
+      'article-opening',
+      { 'talos-opening': talosReport, 'talos2-opening': talos2Report },
+    ]}
+  >
     <header
       class:list={[
         'wrap article-header',
@@ -152,7 +158,7 @@ const structuredData = {
     <article
       class:list={[
         'prose',
-        { 'talos-article': talosReport },
+        { 'talos-article': talosReport, 'talos2-article': talos2Report },
       ]}
     >
       {entry.data.source && (
