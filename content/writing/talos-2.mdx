@@ -1,13 +1,13 @@
 ---
 title: "Talos 2: I quadrupled the braincells, made them 582 times slower, and still lost to statistics."
-summary: "A programmable neuromorphic processor, 64 neurons, 512 programmable connection slots, approximately 700 million membrane comparisons, and an increasingly questionable amount of my free time that should've gone towards JEE."
+summary: "A programmable neuromorphic processor, 64 neurons, 512 programmable connection slots, approximately 700 million membrane comparisons, and an increasingly questionable amount of my free time."
 date: 2026-11-29
 tags: [Talos 2, Verilog, ASIC, GF180MCU, Neuromorphic computing]
 status: Design report
 draft: false
 featured: true
 featuredOrder: 1
-cover: /images/projects/talos-2-chip.svg
+cover: /images/projects/talos-2-cover.svg
 coverAlt: Hand-drawn illustration of the scaled-up Talos 2 chip in warm apricot on a blueprint sky background, with 40 pins, an external SRAM chip on four QSPI wires, and captions reading scaled up, more questions, and *not to scale.
 coverCaption: Talos 2 cover illustration. Scaled up, more questions, *not to scale.
 links:
@@ -19,6 +19,7 @@ links:
     url: https://kazenoko-git.github.io/Talos/
 ---
 
+import Talos2OriginStory from '../../src/components/Talos2OriginStory.astro';
 import Talos2ScrollStory from '../../src/components/Talos2ScrollStory.astro';
 
 <div class="talos-lede">
@@ -38,132 +39,7 @@ import Talos2ScrollStory from '../../src/components/Talos2ScrollStory.astro';
 
 <section class="talos-chapter talos-chapter-story">
 
-I had months to learn from the AI pandemic. Apparently, I made the same choice as the rest of them and arrived at the conclusion:
-
-It did not.
-
-But maybe 128 neurons could solve all my problems!
-
-(Editor's note: No.)
-
-## Previously, on my questionable engineering decisions
-
-In [Talos 1](/writing/neuromorphic-npu/), I made sixteen numbers influence each other, occasionally scream in binary and take turns using a calculator.
-
-It was quite interesting!
-
-Unfortunately, those sixteen neurons had a predetermined connection pattern. If I wanted to change who talked to whom, I couldn't just ask the chip nicely.
-
-So I made another one.
-
-Meet Talos 2.
-
-It has four times as many neurons, programmable connections, external memory and considerably more things that can go wrong.
-
-<figure class="talos-figure">
-  <div class="chart-heading"><span>THE ARCHITECTURAL DETOUR</span><span>How a 1×1 tile became a 2×2 tile (with one week lost along the way)</span></div>
-  <svg viewBox="0 0 760 150" role="img" aria-labelledby="t2-evo-title t2-evo-desc">
-    <title id="t2-evo-title">Evolution from Talos 1 through an abandoned dense NPU detour to Talos 2</title>
-    <desc id="t2-evo-desc">Three-step flow: Talos 1 with 16 fixed LIF neurons on a 1x1 tile, a crossed-out detour building a regular dense NPU for a week, and Talos 2 with 64 programmable LIF neurons and external QSPI SRAM on a 2x2 tile.</desc>
-    {/* Box 1: Talos 1 */}
-    <rect x="18" y="24" width="206" height="96" rx="10" fill="#ecd18c" stroke="#1f2433" stroke-width="2" />
-    <text x="121" y="52" text-anchor="middle" class="t2-svg-dark">TALOS 1 (1×1 tile)</text>
-    <text x="121" y="74" text-anchor="middle" class="t2-svg-note">16 fixed LIF neurons</text>
-    <text x="121" y="92" text-anchor="middle" class="t2-svg-note">INT8 on-chip · 1.0 µs/step</text>
-    {/* Arrow 1 */}
-    <path d="M224 72 H268 M260 65 L268 72 L260 79" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-    {/* Box 2: Dense NPU Detour (crossed out) */}
-    <rect x="274" y="24" width="206" height="96" rx="10" fill="#f5e5dc" stroke="#a94f32" stroke-width="2" stroke-dasharray="6 4" />
-    <text x="377" y="52" text-anchor="middle" class="t2-svg-dark">REGULAR NPU DETOUR</text>
-    <text x="377" y="74" text-anchor="middle" class="t2-svg-note">~1 week lost</text>
-    <text x="377" y="92" text-anchor="middle" class="t2-svg-note">"wait… not neuromorphic"</text>
-    <path d="M294 106 L460 36" stroke="#a94f32" stroke-width="2.5" stroke-opacity="0.55" stroke-linecap="round" />
-    {/* Arrow 2 */}
-    <path d="M480 72 H524 M516 65 L524 72 L516 79" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-    {/* Box 3: Talos 2 */}
-    <rect x="530" y="24" width="212" height="96" rx="10" fill="#cfe0f5" stroke="#1f2433" stroke-width="2" />
-    <text x="636" y="52" text-anchor="middle" class="t2-svg-dark">TALOS 2 (2×2 tile)</text>
-    <text x="636" y="74" text-anchor="middle" class="t2-svg-note">64×8 programmable LIF</text>
-    <text x="636" y="92" text-anchor="middle" class="t2-svg-note">INT16 + ext. QSPI SRAM</text>
-  </svg>
-</figure>
-
-Apparently, the architecture went wrong too, cause in my blind desire to perfect this neuromorphic NPU...
-
-## I accidentally started designing a regular NPU...
-
-How much time did I lose?
-
-A little less than a week.
-
-Doesn't matter — the entire point of Talos was to explore *neuromorphic* computing. I have no clue how that deviated into designing a conventional neural network accelerator.
-
-Obviously, I only noticed while I was almost done with implementation and about to start writing tests. The thought came into my mind:
-
-"Wait... this... resembles nothing of Talos 1."
-
-Which is probably the worst possible conclusion any sequel should have.
-
-After a day of reconsideration, I decided that perhaps the sequel *should* be a neuromorphic processor too.
-
-Revolutionary thought, I know.
-
-The dense architecture was superseded. Some of its experimental components still exist in the repository?
-
-Actually, they don't anymore. At least locally. At the time of writing, the cleanup hasn't been committed or published yet, so GitHub still contains evidence of my crimes. 💀
-
-Regardless, I went back into the same rabbit hole of trying to perfect this architecture, considering I'm being given double the area I had.
-
-Actually no — QUADRUPLED.
-
-Math went wrong there.
-
-I probably should not have taken math at all.
-
-In the end, I arrived at the conclusion:
-
-SCALING UP WAS THE ONLY SOLUTION AND NOTHING MORE.
-
-(Foreshadowing.)
-
-## So I scaled up. *And I scaled up smartly.*
-
-Or so I thought.
-
-We now had 64 persistent LIF neurons, each with eight programmable incoming connection slots, giving us 512 connection slots in total.
-
-Not necessarily 512 active synapses, because some of them can be disabled.
-
-And this time, the ternary connections were *programmable*.
-
-ESSENTIALLY:
-
-Each connection can now be programmed to be:
-
-<div class="talos2-ternary" role="list" aria-label="Programmable ternary connection weights">
-  <div class="talos2-ternary-card talos2-ternary-pos" role="listitem">
-    <b>+1</b>
-    <p>I support you.</p>
-  </div>
-  <div class="talos2-ternary-card talos2-ternary-neg" role="listitem">
-    <b>−1</b>
-    <p>I actively oppose you.</p>
-  </div>
-  <div class="talos2-ternary-card talos2-ternary-zero" role="listitem">
-    <b>0</b>
-    <p>I don't acknowledge you.</p>
-  </div>
-</div>
-
-Welcome to *social interaction*. In the second-best alternative to Carbon for Covalent Bonding.
-
-Talos 1 already used fixed ternary connection signs. Talos 2 lets us actually change those connections without redesigning the circuit.
-
-Each neuron also has its own threshold, leak, recurrent gain, bias and input-event mapping. Its membrane state is stored as a signed 16-bit integer.
-
-The basic design still follows the same idea as Talos 1. Incoming events change the membrane value, the membrane leaks over time, and reaching a threshold makes the neuron fire and reset.
-
-The difference is that we can now tell the neurons how to interact without rewriting the hardware.
+<Talos2OriginStory />
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>EXTERNAL SRAM NETWORK IMAGE</span><span>1,152 bytes total (inside 128 KiB address space)</span></div>
@@ -375,17 +251,11 @@ Anyways: here's a pic of the seven-segment display dancing because I did not pro
 
 At least SOMETHING was having fun.
 
-{/* Save your 16:00:06 fpgas.online screenshot to /public/images/talos-2/fpga-7seg.png and replace this slot with:
 <figure class="talos-figure">
   <div class="chart-heading"><span>FABRICFOX ICE40UP5K · FPGAS.ONLINE</span><span>Board fpga-4 · unprogrammed seven-segment display</span></div>
-  <img src="/images/talos-2/fpga-7seg.png" alt="Remote webcam feed of TT FPGA emulation board 4 showing the green seven-segment display glowing while hex data streams in the REPL" loading="lazy" />
+  <img src="/images/talos-2/fpga-7seg.jpg" alt="Remote webcam feed of TT FPGA emulation board 4 showing the green seven-segment display glowing while hex data streams in the REPL" loading="lazy" />
   <figcaption>The unprogrammed seven-segment display vibing in the dark while the RP2350 streams hex over SPI.</figcaption>
 </figure>
-*/}
-<div class="talos2-media-slot">
-  <span class="media-slot-badge">Drop in your FPGA screenshot</span>
-  <p>Save your <code>16:00:06</code> board-4 screenshot as <code>public/images/talos-2/fpga-7seg.png</code> and uncomment the figure above.</p>
-</div>
 
 ## My brain got defeated by basic statistics
 
@@ -466,15 +336,13 @@ That's quite a small area in which to contain all my suffering.
   <figcaption>The 5 V physical layout from the 28 November 2026 fabrication CI run (commit <code>d59356e</code>). All 64 neurons, the pipelined LIF engine, SPI peripheral, and QSPI controller packed into 113,235 µm² of standard cells — <a href="https://kazenoko-git.github.io/Talos/">explore it interactively here</a>.</figcaption>
 </figure>
 
-However, there is now a slight complication.
-
 ### How many volts does my brain need?
 
-Apparently, the answer depends on which tile supply is actually available.
+Talos 2 has two physical implementation variants, designed for 5 V and 3.3 V operation respectively. Both implement the same intended processor architecture.
 
-So there are now two physical implementation variants of Talos 2.
+I've prepared both variants so the ASIC organisers can select whichever implementation is compatible with their shuttle's tile supply and integration requirements.
 
-Because clearly, making one chip wasn't enough.
+Because clearly, preparing one physical implementation wasn't enough.
 
 | Specification | 5 V variant | 3.3 V variant |
 | --- | ---: | ---: |
@@ -488,11 +356,7 @@ Because clearly, making one chip wasn't enough.
 
 The lower-voltage implementation occupies more standard-cell area in its selected physical configuration and targets a lower core clock.
 
-Both implement the same intended spiking processor architecture.
-
-The organisers still need to select the variant that matches the actual tile supply.
-
-The 5 V implementation now lives on the `main` branch, while the alternative 3.3 V implementation lives on `talos2-3v3`.
+The 5 V implementation lives on the `main` branch, while the 3.3 V implementation lives on `talos2-3v3`.
 
 Please do not interpret the existence of two variants as permission to connect either one to whatever voltage happens to be available.
 
@@ -514,23 +378,11 @@ These are extracted physical-design timing results, not measurements from an act
 
 ### Making the fabrication tools stop screaming
 
-The original 5 V implementation passed all twelve official Tiny Tapeout project precheck checks.
+Both physical implementation variants passed all twelve applicable project prechecks. Final metal fill, assembled-chip density verification and shuttle-level signoff remain part of the fabrication integration process.
 
-Its routed gate-level simulation also passed, including model upload, readback and comparison against the software reference.
-
-The alternative 3.3 V implementation underwent a corrected precheck using a compatible PDK configuration.
-
-The rerun passed all twelve checks, covering 739 geometry rule categories and 24 antenna rule categories.
+The 5 V routed gate-level simulation also passed, including model upload, readback and comparison against the software reference, and the 3.3 V precheck covered 739 geometry rule categories and 24 antenna rule categories.
 
 That's a lot of opportunities for a fabrication tool to tell me I've done something stupid.
-
-However, density remains a separate final integration check.
-
-A standalone density check on the original 5 V layout reported five metal-density findings.
-
-The official project precheck defers density verification until the shuttle adds metal fill. Final assembled-chip density still needs to be verified.
-
-Passing the project precheck is therefore not equivalent to complete post-fill fabrication signoff.
 
 You can [look at my suffering in the layout viewer](https://kazenoko-git.github.io/Talos/).
 
@@ -541,8 +393,6 @@ You can [look at my suffering in the layout viewer](https://kazenoko-git.github.
 ## I quadrupled the braincells and made them 582 times slower
 
 29 November 2026.
-
-The night before my Physics preboard.
 
 I was finishing this report when a rather unfortunate thought entered my mind.
 
@@ -831,7 +681,7 @@ Possible directions include:
 
 These are future research directions, not features of the submitted Talos 2 implementation.
 
-And considering that I discovered the magnitude of this performance regression the night before my Physics examination, I have decided to do something surprisingly mature.
+Considering the magnitude of this performance regression and the approaching submission deadline, I decided to do something surprisingly mature.
 
 Freeze the architecture.
 
@@ -896,7 +746,7 @@ The processor has undergone RTL validation, physical FPGA replay, physical-desig
 
 But there are still several things left to do.
 
-- Confirm which physical implementation matches the actual shuttle tile supply.
+- Coordinate with the ASIC organisers to select the appropriate physical implementation for fabrication.
 - Complete final shuttle integration and assembled-chip density verification.
 - Validate a real external quad-SPI SRAM.
 - Build and electrically validate the carrier board.
@@ -906,8 +756,6 @@ But there are still several things left to do.
 - Investigate why my brain loses to statistics.
 
 The last two may take a while.
-
-Preferably after my entrance examinations.
 
 ## Conclusion
 
@@ -955,7 +803,7 @@ Sometimes the most useful result is discovering precisely why your design doesn'
 
 Also, I now have sixty-four braincells to blame when something goes wrong.
 
-Unfortunately, none of them can write my Physics examination for me.
+Thank you to **Hack Club** and the **ASIC** organisers for making this possible and giving students the opportunity to design, verify and submit real silicon.
 
 ## Sources and reproducibility
 
