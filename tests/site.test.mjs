@@ -44,7 +44,10 @@ test('published Talos report is indexable and included in syndication', async ()
     'utf8',
   );
   assert.doesNotMatch(report, /name="robots" content="noindex, nofollow"/);
-  assert.match(report, /Talos 1: An attempt at neuromorphic chips/);
+  assert.match(
+    report,
+    /Talos 1: An attempt at giving a chip more braincells than I have/,
+  );
   for (const file of ['rss.xml', 'sitemap.xml'])
     assert.ok((await readFile(join(root, file), 'utf8')).includes('/writing/neuromorphic-npu'));
 });
