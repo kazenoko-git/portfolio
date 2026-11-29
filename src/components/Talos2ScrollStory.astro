@@ -1,0 +1,408 @@
+---
+const neurons = Array.from({ length: 64 }, (_, i) => ({
+  x: 158 + (i % 8) * 24,
+  y: 152 + Math.floor(i / 8) * 21,
+}));
+---
+
+<div class="talos-architecture talos2-architecture" data-talos2-story>
+  <figure class="talos-architecture-diagram">
+    <svg
+      class="architecture-desktop"
+      viewBox="0 0 500 500"
+      role="img"
+      aria-labelledby="t2-arch-title t2-arch-desc"
+    >
+      <title id="t2-arch-title">
+        Talos 2 signal path: SPI host input, 64-bit frozen spikes, external QSPI
+        SRAM, 64 neurons sharing one pipelined LIF engine, and host readout
+      </title>
+      <desc id="t2-arch-desc">
+        The host sends a 16-bit input frame over SPI Mode 0. Talos 2 holds a
+        frozen 64-bit spike snapshot from the previous step, fetches graph,
+        parameters, and membrane states over 4-wire QSPI from external SRAM with
+        no cache, updates all 64 neurons sequentially through one pipelined LIF
+        engine (Leak, Sum, Fire), writes updated membranes back to SRAM, and
+        returns 8 bytes of spikes to the host.
+      </desc>
+      <defs>
+        <marker
+          id="talos2-arrow"
+          markerWidth="7"
+          markerHeight="7"
+          refX="6"
+          refY="3.5"
+          orient="auto"
+        >
+          <path
+            d="M0 0L7 3.5L0 7"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.4"
+          />
+        </marker>
+      </defs>
+
+      <!-- Step 0: HOST / SPI Mode 0 -->
+      <g class="architecture-block" data-block="0">
+        <rect x="14" y="14" width="136" height="58" rx="11" />
+        <text x="82" y="38">HOST / SPI 0</text>
+        <text class="diagram-small" x="82" y="56">16-bit event frame</text>
+      </g>
+      <path class="architecture-wire" d="M150 43H242V92" marker-end="url(#talos2-arrow)" />
+      <path
+        class="architecture-signal"
+        data-input-signal
+        d="M150 43H242V92"
+        pathLength="100"
+      />
+
+      <!-- Step 1: FROZEN 64-BIT SPIKES -->
+      <g class="architecture-block" data-block="1">
+        <rect x="14" y="168" width="84" height="108" rx="10" />
+        <text x="56" y="196">FROZEN</text>
+        <text x="56" y="214">SPIKES</text>
+        <text class="diagram-small" x="56" y="236">64 bits</text>
+        <text class="diagram-small" x="56" y="252">(t − 1)</text>
+      </g>
+      <path class="architecture-wire" d="M98 222H124" marker-end="url(#talos2-arrow)" />
+
+      <!-- Recurrence arc -->
+      <g class="architecture-recurrence" data-recurrence>
+        <path
+          d="M126 306 C100 306, 98 262, 124 252"
+          marker-end="url(#talos2-arrow)"
+        />
+        <path d="M158 152 L326 299 M326 152 L158 299 M158 225 L326 225" />
+      </g>
+
+      <!-- Main Talos 2 Chip -->
+      <rect
+        class="architecture-chip"
+        x="126"
+        y="94"
+        width="232"
+        height="304"
+        rx="18"
+      />
+      <text class="diagram-small" x="242" y="114">
+        TALOS 2 · 64 NEURONS (8×8)
+      </text>
+
+      <!-- Cheeky No-Cache Badge -->
+      <g class="talos2-nocache" data-no-cache>
+        <rect x="184" y="121" width="116" height="17" rx="5" />
+        <text class="diagram-tiny" x="242" y="133">NO ON-CHIP CACHE</text>
+      </g>
+
+      <!-- 64 Neurons (8x8 grid) -->
+      {neurons.map((n, i) => (
+        <g class="architecture-neuron talos2-neuron" data-neuron={i}>
+          <circle cx={n.x} cy={n.y} r="7.5" />
+        </g>
+      ))}
+
+      <!-- Moving scan cursor over 8x8 grid -->
+      <g class="architecture-cursor" data-scan-cursor style="display: none">
+        <rect x="147" y="141" width="22" height="22" rx="6" />
+      </g>
+
+      <!-- Step 3: ONE SHARED PIPELINED LIF ENGINE -->
+      <g class="architecture-block" data-block="3">
+        <rect x="142" y="318" width="200" height="68" rx="10" />
+        <text x="242" y="338">1 PIPELINED LIF UNIT</text>
+        <g class="talos2-pipe-stage" data-pipe="0">
+          <rect x="152" y="348" width="54" height="26" rx="6" />
+          <text class="diagram-tiny" x="179" y="365">LEAK</text>
+        </g>
+        <g class="talos2-pipe-stage" data-pipe="1">
+          <rect x="215" y="348" width="54" height="26" rx="6" />
+          <text class="diagram-tiny" x="242" y="365">SUM</text>
+        </g>
+        <g class="talos2-pipe-stage" data-pipe="2">
+          <rect x="278" y="348" width="54" height="26" rx="6" />
+          <text class="diagram-tiny" x="305" y="365">FIRE</text>
+        </g>
+      </g>
+
+      <!-- Step 2: 4-WIRE QSPI BUS + EXTERNAL SRAM -->
+      <g class="talos2-qspi" data-qspi-bus>
+        <path d="M358 188 H398" />
+        <path d="M358 202 H398" />
+        <path d="M358 216 H398" />
+        <path d="M358 230 H398" />
+        <text class="diagram-tiny" x="378" y="178">QSPI ×4</text>
+        <text class="diagram-tiny" x="378" y="246">R / W</text>
+      </g>
+
+      <g class="architecture-block" data-block="2">
+        <rect x="400" y="136" width="88" height="148" rx="11" />
+        <text x="444" y="160">EXT.</text>
+        <text x="444" y="177">SRAM</text>
+        <text class="diagram-tiny" x="444" y="198">1,152 B image</text>
+        <line x1="412" y1="208" x2="476" y2="208" stroke="currentColor" stroke-opacity="0.25" />
+        <text class="diagram-tiny" x="444" y="224">512 B graph</text>
+        <text class="diagram-tiny" x="444" y="241">512 B params</text>
+        <text class="diagram-tiny" x="444" y="258">128 B mem</text>
+        <text class="diagram-tiny" x="444" y="275">20 MHz cap</text>
+      </g>
+
+      <!-- Step 4: HOST READOUT -->
+      <path class="architecture-wire" d="M242 398V424" marker-end="url(#talos2-arrow)" />
+      <path
+        class="architecture-signal"
+        data-output-signal
+        d="M242 398V424"
+        pathLength="100"
+      />
+      <g class="architecture-block" data-block="4">
+        <rect x="134" y="427" width="216" height="58" rx="12" />
+        <text x="242" y="451">HOST READOUT + IRQ</text>
+        <text class="diagram-small" x="242" y="470">
+          8 bytes (64 spikes) → prediction
+        </text>
+      </g>
+    </svg>
+
+    <!-- Compact Mobile SVG -->
+    <svg
+      class="architecture-mobile"
+      viewBox="0 0 360 215"
+      role="img"
+      aria-label="Talos 2 signal path: SPI Mode 0 input, 64-bit frozen spikes, external QSPI SRAM, 64 neurons with one pipelined LIF unit, and host readout"
+    >
+      <g class="architecture-block" data-block="0">
+        <rect x="4" y="8" width="76" height="46" rx="8" />
+        <text x="42" y="28">SPI 0</text>
+        <text class="diagram-small" x="42" y="44">16-bit in</text>
+      </g>
+      <path class="architecture-wire" d="M80 31H96" />
+
+      <g class="architecture-block" data-block="1">
+        <rect x="4" y="76" width="76" height="58" rx="8" />
+        <text x="42" y="96">FROZEN</text>
+        <text x="42" y="111">64 BITS</text>
+        <text class="diagram-small" x="42" y="126">t − 1</text>
+      </g>
+      <path class="architecture-wire" d="M80 105H96" />
+
+      <rect
+        class="architecture-chip"
+        x="98"
+        y="6"
+        width="164"
+        height="150"
+        rx="11"
+      />
+      <text class="diagram-small" x="180" y="22">64 NEURONS (8×8)</text>
+      {neurons.map((_, i) => (
+        <g class="architecture-neuron talos2-neuron" data-neuron={i}>
+          <circle
+            cx={117 + (i % 8) * 18}
+            cy={34 + Math.floor(i / 8) * 10}
+            r="3.4"
+          />
+        </g>
+      ))}
+
+      <g class="architecture-block" data-block="3">
+        <rect x="108" y="118" width="144" height="28" rx="6" />
+        <text class="diagram-small" x="180" y="136">1 PIPELINED LIF</text>
+      </g>
+
+      <g class="talos2-qspi" data-qspi-bus>
+        <path d="M262 64H280 M262 74H280 M262 84H280 M262 94H280" />
+      </g>
+      <g class="architecture-block" data-block="2">
+        <rect x="282" y="34" width="74" height="92" rx="8" />
+        <text x="319" y="58">EXT.</text>
+        <text x="319" y="74">SRAM</text>
+        <text class="diagram-small" x="319" y="94">1,152 B</text>
+        <text class="diagram-small" x="319" y="110">QSPI ×4</text>
+      </g>
+
+      <path class="architecture-wire" d="M180 156V174" />
+      <g class="architecture-block" data-block="4">
+        <rect x="98" y="176" width="164" height="32" rx="8" />
+        <text class="diagram-small" x="180" y="196">HOST READOUT (8 B)</text>
+      </g>
+    </svg>
+
+    <figcaption>
+      <span data-diagram-caption>
+        The host writes a 16-bit input frame and step command over SPI Mode 0.
+      </span>
+      <span class="diagram-telemetry" data-diagram-telemetry>
+        Stage 1/5 · SPI Mode 0 · 16-bit event frame
+      </span>
+      <span class="diagram-note">
+        Architecture schematic · scroll follows the explanation
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="talos-architecture-text">
+    <section data-architecture-step="0">
+      <h3 id="1-tell-the-brain-something">1. Tell the brain something</h3>
+      <p>The host communicates with Talos through <strong>SPI Mode 0</strong>.</p>
+      <p>
+        It can upload a network configuration, clear the neuron states, write a
+        <strong>16-bit input event frame</strong> and request a network step.
+      </p>
+      <p>The host controls when a logical timestep begins.</p>
+      <p>
+        This is important because a 40 MHz core clock does not mean the entire
+        neural network updates forty million times every second.
+      </p>
+      <p>I wish.</p>
+      <p>I REALLY wish.</p>
+      <p>You'll understand why later.</p>
+    </section>
+
+    <section data-architecture-step="1">
+      <h3 id="2-remember-who-screamed-last-time">
+        2. Remember who screamed last time
+      </h3>
+      <p>
+        At the beginning of a network step, Talos uses the{' '}
+        <strong>previous complete spike vector</strong> for recurrence.
+      </p>
+      <p>
+        Every neuron receives information from the same previous timestep. This
+        prevents a neuron from receiving a newly generated spike merely because
+        it happens to be updated later than another neuron.
+      </p>
+      <p>
+        The order in which the hardware calculates the neurons should not change
+        the simulated network's behaviour.
+      </p>
+      <p>
+        Essentially, everybody submits their opinions before the next round of
+        arguments begins.
+      </p>
+    </section>
+
+    <section data-architecture-step="2">
+      <h3 id="3-retrieve-the-neuron">3. Retrieve the neuron</h3>
+      <p>
+        Unlike Talos 1, the graph, neuron parameters and persistent membrane
+        states live in <strong>external serial SRAM</strong>.
+      </p>
+      <p>The basic network image is <strong>1,152 bytes</strong>:</p>
+      <ul>
+        <li><strong>512 bytes</strong> for the connection graph.</li>
+        <li><strong>512 bytes</strong> for neuron parameters.</li>
+        <li><strong>128 bytes</strong> for membrane states.</li>
+      </ul>
+      <p>
+        I have given this brain external storage because apparently sixty-four
+        braincells are expensive.
+      </p>
+      <p>
+        The memory interface can address 128 KiB, although the basic network
+        image occupies considerably less than that.
+      </p>
+      <p>
+        The selected implementation retrieves the required information through a{' '}
+        <strong>quad-SPI memory interface</strong>.
+      </p>
+      <p>Four data lines! We're practically rich now.</p>
+      <p><em>(Narrator: They were not rich.)</em></p>
+
+      <div class="talos2-aside">
+        <h4 id="wait-wheres-the-cache">Wait, where's the cache?</h4>
+        <p>There isn't one.</p>
+        <p>Well, there was a caching experiment.</p>
+        <p>
+          The obvious thought was that constantly retrieving neuron information
+          from external memory would be expensive, so adding a cache should
+          improve performance.
+        </p>
+        <p>
+          Unfortunately, caches are made of hardware. And hardware occupies
+          area. And area is something I am not exactly drowning in.
+        </p>
+        <p>
+          Caching was evaluated, but its measured speed improvement relative to
+          its area cost wasn't attractive enough for the selected configuration.
+          Instead, I selected quad SPI, improving the external memory transfer
+          path without retaining the neuron cache.
+        </p>
+        <p>So the final configuration runs with the <strong>cache disabled</strong>.</p>
+        <p>
+          Sometimes the best optimisation is removing the optimisation.
+          Sometimes the best optimisation is also discovering an entirely
+          different architecture. We'll get to that.
+        </p>
+      </div>
+    </section>
+
+    <section data-architecture-step="3">
+      <h3 id="4-pass-the-calculator-again">4. Pass the calculator. Again.</h3>
+      <p>Remember the shared calculator from Talos 1?</p>
+      <p>We still have it. <strong>ONE calculator.</strong> For sixty-four neurons.</p>
+      <p>
+        I am sure this decision will have absolutely no consequences whatsoever.
+      </p>
+      <p>One arithmetic engine updates all sixty-four neurons sequentially.</p>
+      <p>
+        However, the neuron update datapath is now <strong>pipelined</strong>.
+        The leak, base-value and total-value calculations are divided into
+        pipeline stages rather than being treated as one large combinational
+        calculation.
+      </p>
+      <p>
+        Essentially, our calculator has learned to break its homework into
+        smaller pieces.
+      </p>
+      <p>
+        For each neuron, the engine applies the leak, integrates incoming and
+        recurrent current, checks the firing threshold and resets the membrane
+        if the neuron fires. Its updated membrane is written back to memory.
+      </p>
+      <p>
+        Once all sixty-four neurons have finished, the complete new spike vector
+        becomes available.
+      </p>
+      <p>
+        This is still a shared, sequential neuron engine. Pipelining the
+        arithmetic does not mean that sixty-four independent neurons are being
+        calculated simultaneously. Sharing the arithmetic engine reduces the
+        hardware required for computation, but introduces sequential processing
+        and memory-transfer overhead.
+      </p>
+      <p>
+        Unfortunately, adding more braincells did not magically remove the laws
+        of engineering.
+      </p>
+    </section>
+
+    <section data-architecture-step="4">
+      <h3 id="5-ask-the-brain-what-happened">5. Ask the brain what happened</h3>
+      <p>
+        The host can poll the processor's status or wait for its{' '}
+        <strong>result interrupt</strong>.
+      </p>
+      <p>
+        It then reads <strong>eight bytes</strong> containing the sixty-four
+        spike bits and acknowledges the result before starting another step. The
+        host can also inspect individual membrane states.
+      </p>
+      <p>
+        Task-specific readouts can use these network states or spike counts to
+        make predictions. The processor performs the spiking network
+        computation; the experimental software readouts are still evaluated on
+        the host.
+      </p>
+      <p>
+        So no, I have not secretly built a complete autonomous artificial
+        intelligence inside a 2×2 tile.
+      </p>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { startTalos2Story } from '../scene/talos2-story';
+  startTalos2Story();
+</script>
