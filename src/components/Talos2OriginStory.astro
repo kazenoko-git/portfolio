@@ -1,0 +1,304 @@
+---
+const mini16 = Array.from({ length: 16 }, (_, i) => ({
+  x: 196 + (i % 4) * 34,
+  y: 160 + Math.floor(i / 4) * 34,
+}));
+const denseGrid = Array.from({ length: 16 }, (_, i) => ({
+  x: 160 + (i % 4) * 44,
+  y: 145 + Math.floor(i / 4) * 40,
+}));
+---
+
+<div class="talos-architecture talos2-origin" data-talos2-origin>
+  <figure class="talos-architecture-diagram">
+    <svg
+      class="architecture-desktop"
+      viewBox="0 0 480 420"
+      role="img"
+      aria-labelledby="t2-origin-title t2-origin-desc"
+    >
+      <title id="t2-origin-title">
+        Talos 2 origin story: from Talos 1 fixed neurons, through an abandoned
+        dense NPU detour, to 64 programmable ternary neurons on a 2×2 tile
+      </title>
+      <desc id="t2-origin-desc">
+        Four-stage interactive schematic following the text: Talos 1's locked
+        16-neuron 1x1 tile, the accidental conventional dense NPU detour stamped
+        not neuromorphic, expanding to a 2x2 tile with 4x area, and programmable
+        ternary synapses (+1, -1, 0) feeding a 16-bit LIF neuron.
+      </desc>
+
+      <!-- STAGE 0: Talos 1 (16 fixed neurons, locked wires) -->
+      <g data-origin-panel="0">
+        <rect x="128" y="84" width="224" height="236" rx="18" fill="#ecd18c" stroke="#1f2433" stroke-width="2.5" />
+        <text x="240" y="114">TALOS 1 · 1×1 TILE</text>
+        <text class="diagram-small" x="240" y="132">16 fixed neurons · INT8</text>
+        <!-- Hardwired fixed lines -->
+        <path d="M196 160 L298 262 M298 160 L196 262 M196 194 H298 M196 228 H298" fill="none" stroke="#8a7446" stroke-width="2" />
+        {mini16.map((n) => (
+          <circle cx={n.x} cy={n.y} r="10" fill="#cdc6f1" stroke="#1f2433" stroke-width="2" />
+        ))}
+        <!-- Locked badge -->
+        <rect x="148" y="338" width="184" height="44" rx="10" fill="#fbfaf5" stroke="#1f2433" stroke-width="2" />
+        <text x="240" y="358">HARDWIRED GRAPH</text>
+        <text class="diagram-small" x="240" y="374">fixed pattern · cannot rewire</text>
+      </g>
+
+      <!-- STAGE 1: Accidental Regular NPU Detour -->
+      <g data-origin-panel="1" style="display: none">
+        <rect x="116" y="76" width="248" height="248" rx="16" fill="#f5e5dc" stroke="#a94f32" stroke-width="2.5" stroke-dasharray="7 5" />
+        <text x="240" y="106">REGULAR DENSE NPU (?)</text>
+        <text class="diagram-small" x="240" y="124">dense MAC array · zero spikes</text>
+        {denseGrid.map((c) => (
+          <g>
+            <rect x={c.x} y={c.y} width="32" height="28" rx="5" fill="#fbfaf5" stroke="#a94f32" stroke-width="1.5" />
+            <text class="diagram-tiny" x={c.x + 16} y={c.y + 18}>MAC</text>
+          </g>
+        ))}
+        <!-- Red angled stamp -->
+        <g data-detour-stamp transform="rotate(-14 240 212)">
+          <rect x="118" y="182" width="244" height="58" rx="10" fill="#a94f32" stroke="#1f2433" stroke-width="2.5" />
+          <text x="240" y="208" fill="#fbfaf5" style="fill:#fbfaf5;font-size:15px;">NOT NEUROMORPHIC</text>
+          <text class="diagram-small" x="240" y="227" style="fill:#f5e5dc;">~1 week lost · superseded</text>
+        </g>
+        <rect x="134" y="342" width="212" height="40" rx="10" fill="#fbfaf5" stroke="#a94f32" stroke-width="1.5" />
+        <text class="diagram-small" x="240" y="366">“Wait… resembles nothing of Talos 1.”</text>
+      </g>
+
+      <!-- STAGE 2: 1x1 -> 2x2 Tile (4x Area!) -->
+      <g data-origin-panel="2" style="display: none">
+        <text x="240" y="54">2×2 GF180MCU TILE (4× AREA)</text>
+        <text class="diagram-small" x="240" y="72">16 neurons × 4 = 64 persistent LIF neurons</text>
+        <!-- Four tile quadrants lighting up as you scroll -->
+        <rect class="origin-quad" data-tile-quad="0" x="96" y="96" width="138" height="114" rx="12" />
+        <rect class="origin-quad" data-tile-quad="1" x="246" y="96" width="138" height="114" rx="12" />
+        <rect class="origin-quad" data-tile-quad="2" x="96" y="222" width="138" height="114" rx="12" />
+        <rect class="origin-quad" data-tile-quad="3" x="246" y="222" width="138" height="114" rx="12" />
+
+        <text x="165" y="148">NEURONS 0–15</text>
+        <text class="diagram-small" x="165" y="168">tile quadrant 1</text>
+        <text x="315" y="148">NEURONS 16–31</text>
+        <text class="diagram-small" x="315" y="168">tile quadrant 2</text>
+        <text x="165" y="274">NEURONS 32–47</text>
+        <text class="diagram-small" x="165" y="294">tile quadrant 3</text>
+        <text x="315" y="274">NEURONS 48–63</text>
+        <text class="diagram-small" x="315" y="294">tile quadrant 4</text>
+
+        <rect x="116" y="352" width="248" height="42" rx="10" fill="#fbfaf5" stroke="#1f2433" stroke-width="2" />
+        <text class="diagram-small" x="240" y="370">711.2 × 325.36 µm · 4× silicon budget</text>
+        <text class="diagram-tiny" x="240" y="385">foreshadowing: area ≠ free bandwidth</text>
+      </g>
+
+      <!-- STAGE 3: Programmable Ternary Synapses (+1, -1, 0) -> INT16 LIF -->
+      <g data-origin-panel="3" style="display: none">
+        <text x="240" y="42">PROGRAMMABLE TERNARY SYNAPSES</text>
+        <text class="diagram-small" x="240" y="60">8 programmable slots per neuron · 512 slots total</text>
+
+        <!-- +1 Support -->
+        <g class="origin-ternary" data-ternary-node="0">
+          <rect x="28" y="88" width="176" height="62" rx="12" />
+          <text x="64" y="124" style="font-size:18px;">+1</text>
+          <text class="diagram-small" x="138" y="114">Excitatory</text>
+          <text class="diagram-tiny" x="138" y="131">“I support you”</text>
+          <path d="M204 119 H262 L292 178" fill="none" stroke="#4d7358" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- -1 Oppose -->
+        <g class="origin-ternary" data-ternary-node="1">
+          <rect x="28" y="172" width="176" height="62" rx="12" />
+          <text x="64" y="208" style="font-size:18px;">−1</text>
+          <text class="diagram-small" x="138" y="198">Inhibitory</text>
+          <text class="diagram-tiny" x="138" y="215">“I oppose you”</text>
+          <path d="M204 203 H288" fill="none" stroke="#a94f32" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- 0 Ignore -->
+        <g class="origin-ternary" data-ternary-node="2">
+          <rect x="28" y="256" width="176" height="62" rx="12" />
+          <text x="64" y="292" style="font-size:18px;">0</text>
+          <text class="diagram-small" x="138" y="282">Disabled</text>
+          <text class="diagram-tiny" x="138" y="299">“Don’t know you”</text>
+          <path d="M204 287 H262 L292 228" fill="none" stroke="#8592a6" stroke-width="2.5" stroke-dasharray="5 5" stroke-linecap="round" />
+        </g>
+
+        <!-- Target INT16 LIF Neuron -->
+        <rect x="292" y="136" width="162" height="134" rx="16" fill="#f6c9a5" stroke="#1f2433" stroke-width="2.5" />
+        <text x="373" y="170">LIF NEURON</text>
+        <text class="diagram-small" x="373" y="192">INT16 membrane</text>
+        <text class="diagram-tiny" x="373" y="212">own threshold & leak</text>
+        <text class="diagram-tiny" x="373" y="228">own gain & bias</text>
+        <text class="diagram-tiny" x="373" y="248">stored in ext. SRAM</text>
+
+        <rect x="86" y="346" width="308" height="42" rx="10" fill="#dceaf9" stroke="#1f2433" stroke-width="2" />
+        <text class="diagram-small" x="240" y="372">Change who talks to whom — without redesigning silicon</text>
+      </g>
+    </svg>
+
+    <!-- Compact Mobile SVG -->
+    <svg
+      class="architecture-mobile"
+      viewBox="0 0 360 150"
+      role="img"
+      aria-label="Talos 2 origin story stages"
+    >
+      <g data-origin-panel="0">
+        <rect x="16" y="16" width="328" height="118" rx="12" fill="#ecd18c" stroke="#1f2433" stroke-width="2" />
+        <text x="180" y="64">TALOS 1 · 16 FIXED NEURONS</text>
+        <text class="diagram-small" x="180" y="90">1×1 tile · hardcoded connections</text>
+      </g>
+      <g data-origin-panel="1" style="display: none">
+        <rect x="16" y="16" width="328" height="118" rx="12" fill="#f5e5dc" stroke="#a94f32" stroke-width="2" stroke-dasharray="6 4" />
+        <text x="180" y="62">DENSE NPU DETOUR (~1 WEEK LOST)</text>
+        <text class="diagram-small" x="180" y="88">“Wait… resembles nothing of Talos 1.”</text>
+      </g>
+      <g data-origin-panel="2" style="display: none">
+        <rect x="16" y="16" width="328" height="118" rx="12" fill="#cfe0f5" stroke="#1f2433" stroke-width="2" />
+        <text x="180" y="62">2×2 TILE · 4× AREA → 64 NEURONS</text>
+        <text class="diagram-small" x="180" y="88">Scaling up was the only solution (foreshadowing)</text>
+      </g>
+      <g data-origin-panel="3" style="display: none">
+        <rect x="16" y="16" width="328" height="118" rx="12" fill="#e2eee9" stroke="#1f2433" stroke-width="2" />
+        <text x="180" y="60">512 PROGRAMMABLE TERNARY SLOTS</text>
+        <text class="diagram-small" x="180" y="86">+1 support · −1 oppose · 0 ignore · INT16</text>
+      </g>
+    </svg>
+
+    <figcaption>
+      <span data-origin-caption>
+        Talos 1: 16 neurons on a 1×1 tile with hardcoded, locked connections.
+      </span>
+      <span class="diagram-telemetry" data-origin-telemetry>
+        Act 1/4 · Talos 1 · 16 fixed neurons · 1×1 tile
+      </span>
+      <span class="diagram-note">
+        Design story · scroll follows the detour
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="talos-architecture-text">
+    <section data-origin-step="0">
+      <p>
+        I had months to learn from the AI pandemic. Apparently, I made the same
+        choice as the rest of them and arrived at the conclusion:
+      </p>
+      <p>It did not.</p>
+      <p>But maybe 128 neurons could solve all my problems!</p>
+      <p>(Editor's note: No.)</p>
+      <p>
+        Talos 2 was built as part of <strong>ASIC by Hack Club</strong>, an
+        initiative that gave me the opportunity to explore chip design and
+        potentially turn my questionable Verilog decisions into actual silicon.
+      </p>
+      <p>
+        Apparently, giving me access to silicon fabrication was a questionable
+        decision in itself.
+      </p>
+
+      <h2 id="previously-on-my-questionable-engineering-decisions">
+        Previously, on my questionable engineering decisions
+      </h2>
+      <p>
+        In <a href="/writing/neuromorphic-npu/">Talos 1</a>, I made sixteen
+        numbers influence each other, occasionally scream in binary and take
+        turns using a calculator.
+      </p>
+      <p>It was quite interesting!</p>
+      <p>
+        Unfortunately, those sixteen neurons had a predetermined connection
+        pattern. If I wanted to change who talked to whom, I couldn't just ask
+        the chip nicely.
+      </p>
+      <p>So I made another one. Meet <strong>Talos 2</strong>.</p>
+      <p>
+        It has four times as many neurons, programmable connections, external
+        memory and considerably more things that can go wrong.
+      </p>
+      <p>
+        Apparently, the architecture went wrong too, cause in my blind desire to
+        perfect this neuromorphic NPU...
+      </p>
+    </section>
+
+    <section data-origin-step="1">
+      <h2 id="i-accidentally-started-designing-a-regular-npu">
+        I accidentally started designing a regular NPU...
+      </h2>
+      <p>How much time did I lose? A little less than a week.</p>
+      <p>
+        Doesn't matter — the entire point of Talos was to explore{' '}
+        <em>neuromorphic</em> computing. I have no clue how that deviated into
+        designing a conventional neural network accelerator.
+      </p>
+      <p>
+        Obviously, I only noticed while I was almost done with implementation
+        and about to start writing tests. The thought came into my mind:
+      </p>
+      <p>“Wait... this... resembles nothing of Talos 1.”</p>
+      <p>Which is probably the worst possible conclusion any sequel should have.</p>
+      <p>
+        After a day of reconsideration, I decided that perhaps the sequel{' '}
+        <em>should</em> be a neuromorphic processor too. Revolutionary thought,
+        I know.
+      </p>
+      <p>
+        The dense architecture was superseded. Some of its experimental
+        components still exist in the repository? Actually, they don't anymore.
+        At least locally. At the time of writing, the cleanup hasn't been
+        committed or published yet, so GitHub still contains evidence of my
+        crimes. 💀
+      </p>
+    </section>
+
+    <section data-origin-step="2">
+      <h3 id="quadrupled-area">Four times the silicon, zero restraint</h3>
+      <p>
+        Regardless, I went back into the same rabbit hole of trying to perfect
+        this architecture, considering I'm being given double the area I had.
+      </p>
+      <p>Actually no — <strong>QUADRUPLED</strong>.</p>
+      <p>Math went wrong there. I probably should not have taken math at all.</p>
+      <p>
+        In the end, I arrived at the conclusion:{' '}
+        <strong>SCALING UP WAS THE ONLY SOLUTION AND NOTHING MORE.</strong>
+      </p>
+      <p><em>(Foreshadowing.)</em></p>
+    </section>
+
+    <section data-origin-step="3">
+      <h2 id="so-i-scaled-up-and-i-scaled-up-smartly">
+        So I scaled up. <em>And I scaled up smartly.</em>
+      </h2>
+      <p>Or so I thought.</p>
+      <p>
+        We now had <strong>64 persistent LIF neurons</strong>, each with eight
+        programmable incoming connection slots, giving us{' '}
+        <strong>512 connection slots</strong> in total. Not necessarily 512
+        active synapses, because some of them can be disabled.
+      </p>
+      <p>And this time, the ternary connections were <em>programmable</em>.</p>
+      <p>
+        Welcome to <em>social interaction</em>. In the second-best alternative
+        to Carbon for Covalent Bonding.
+      </p>
+      <p>
+        Talos 1 already used fixed ternary connection signs. Talos 2 lets us
+        actually change those connections without redesigning the circuit. Each
+        neuron also has its own threshold, leak, recurrent gain, bias and
+        input-event mapping, with its membrane stored as a{' '}
+        <strong>signed 16-bit integer</strong>.
+      </p>
+      <p>
+        The basic design still follows the same idea as Talos 1: incoming events
+        change the membrane value, the membrane leaks over time, and reaching a
+        threshold makes the neuron fire and reset. The difference is that we can
+        now tell the neurons how to interact without rewriting the hardware.
+      </p>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { startTalos2Origin } from '../scene/talos2-origin';
+  startTalos2Origin();
+</script>
