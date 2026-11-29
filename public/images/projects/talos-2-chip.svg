@@ -1,110 +1,107 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="t2-cover-title t2-cover-desc">
   <title id="t2-cover-title">Talos 2: scaled up chip with external SRAM and more questions</title>
-  <desc id="t2-cover-desc">Hand-drawn illustration of a larger lavender Talos 2 chip with 40 pins, an 8x8 neuron grid and dual signal traces on its screen, connected by four QSPI wires to a tiny external SRAM chip, with captions reading scaled up, more questions, and *not to scale.</desc>
-  <rect width="900" height="500" fill="#ecd18c"/>
+  <desc id="t2-cover-desc">Hand-drawn illustration of a larger warm apricot Talos 2 chip on a blueprint sky background with 40 pins, an 8x8 neuron preview and dual signal traces on its screen, connected by four QSPI wires to a tiny mint external SRAM chip, with captions reading scaled up, more questions, and *not to scale.</desc>
+  <rect width="900" height="500" fill="#cfe0f5"/>
 
   <!-- Four QSPI wires connecting Talos 2 to tiny external SRAM -->
-  <g fill="none" stroke="#25251f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M620 156 C658 148, 672 126, 706 122"/>
-    <path d="M624 176 C662 168, 676 144, 709 138"/>
-    <path d="M627 196 C666 188, 680 162, 712 154"/>
-    <path d="M630 216 C670 208, 684 180, 715 170"/>
+  <g fill="none" stroke="#1f2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M636 168 C668 160, 684 142, 718 138"/>
+    <path d="M640 186 C672 178, 688 158, 720 153"/>
+    <path d="M644 204 C676 196, 692 174, 722 168"/>
+    <path d="M648 222 C680 214, 696 190, 724 183"/>
   </g>
 
   <!-- Tiny satellite external SRAM chip -->
-  <g transform="rotate(-7 762 145)">
-    <rect x="712" y="96" width="104" height="94" rx="10" fill="#e2eee9" stroke="#25251f" stroke-width="4.5"/>
-    <path d="M730 78V96 M754 78V96 M778 78V96 M800 78V96 M730 190V208 M754 190V208 M778 190V208 M800 190V208" fill="none" stroke="#25251f" stroke-width="4" stroke-linecap="round"/>
-    <rect x="726" y="114" width="76" height="58" rx="4" fill="#f5f0d8" stroke="#25251f" stroke-width="3"/>
-    <text x="764" y="139" text-anchor="middle" fill="#25251f" font-family="monospace" font-size="13" font-weight="700">ext.</text>
-    <text x="764" y="158" text-anchor="middle" fill="#25251f" font-family="monospace" font-size="13" font-weight="700">SRAM</text>
-    <circle cx="722" cy="180" r="3.5" fill="#25251f"/>
+  <g transform="rotate(-6 772 160)">
+    <rect x="722" y="112" width="104" height="94" rx="10" fill="#d4ece2" stroke="#1f2433" stroke-width="4.5"/>
+    <path d="M740 94V112 M764 94V112 M788 94V112 M810 94V112 M740 206V224 M764 206V224 M788 206V224 M810 206V224" fill="none" stroke="#1f2433" stroke-width="4" stroke-linecap="round"/>
+    <rect x="736" y="130" width="76" height="58" rx="4" fill="#fbf9f3" stroke="#1f2433" stroke-width="3"/>
+    <text x="774" y="155" text-anchor="middle" fill="#1f2433" font-family="monospace" font-size="13" font-weight="700">ext.</text>
+    <text x="774" y="174" text-anchor="middle" fill="#1f2433" font-family="monospace" font-size="13" font-weight="700">SRAM</text>
+    <circle cx="732" cy="196" r="3.5" fill="#1f2433"/>
   </g>
-  <text x="646" y="112" fill="#473751" font-family="monospace" font-size="13" transform="rotate(-12 646 112)">4 wires!</text>
+  <text x="688" y="92" text-anchor="middle" fill="#2c3e5e" font-family="monospace" font-size="13" font-weight="700">4 wires!</text>
 
   <!-- Main scaled-up Talos 2 chip (2x2 tile, 40 pins) -->
-  <g transform="rotate(6 440 248)">
+  <g transform="rotate(5 436 250)">
     <!-- 10 pins on top, bottom, left, right -->
-    <g fill="none" stroke="#25251f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Top & bottom pins -->
-      <path d="M276 42V72 M276 420V452"/>
-      <path d="M312 42V72 M312 420V452"/>
-      <path d="M348 42V72 M348 420V452"/>
-      <path d="M384 42V72 M384 420V452"/>
-      <path d="M420 42V72 M420 420V452"/>
-      <path d="M456 42V72 M456 420V452"/>
-      <path d="M492 42V72 M492 420V452"/>
-      <path d="M528 42V72 M528 420V452"/>
-      <path d="M564 42V72 M564 420V452"/>
-      <path d="M600 42V72 M600 420V452"/>
-      <!-- Left & right pins -->
-      <path d="M214 102H246 M630 102H660"/>
-      <path d="M214 134H246 M630 134H660"/>
-      <path d="M214 166H246 M630 166H660"/>
-      <path d="M214 198H246 M630 198H660"/>
-      <path d="M214 230H246 M630 230H660"/>
-      <path d="M214 262H246 M630 262H660"/>
-      <path d="M214 294H246 M630 294H660"/>
-      <path d="M214 326H246 M630 326H660"/>
-      <path d="M214 358H246 M630 358H660"/>
-      <path d="M214 390H246 M630 390H660"/>
+    <g fill="none" stroke="#1f2433" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M272 44V74 M272 422V454"/>
+      <path d="M308 44V74 M308 422V454"/>
+      <path d="M344 44V74 M344 422V454"/>
+      <path d="M380 44V74 M380 422V454"/>
+      <path d="M416 44V74 M416 422V454"/>
+      <path d="M452 44V74 M452 422V454"/>
+      <path d="M488 44V74 M488 422V454"/>
+      <path d="M524 44V74 M524 422V454"/>
+      <path d="M560 44V74 M560 422V454"/>
+      <path d="M596 44V74 M596 422V454"/>
+      <path d="M210 104H242 M626 104H656"/>
+      <path d="M210 136H242 M626 136H656"/>
+      <path d="M210 168H242 M626 168H656"/>
+      <path d="M210 200H242 M626 200H656"/>
+      <path d="M210 232H242 M626 232H656"/>
+      <path d="M210 264H242 M626 264H656"/>
+      <path d="M210 296H242 M626 296H656"/>
+      <path d="M210 328H242 M626 328H656"/>
+      <path d="M210 360H242 M626 360H656"/>
+      <path d="M210 392H242 M626 392H656"/>
     </g>
 
-    <!-- Lilac package body -->
-    <rect x="246" y="72" width="384" height="348" rx="16" fill="#cdc6f1" stroke="#25251f" stroke-width="5"/>
+    <!-- Warm apricot package body -->
+    <rect x="242" y="74" width="384" height="348" rx="16" fill="#f6c9a5" stroke="#1f2433" stroke-width="5"/>
 
-    <!-- Subtle 2x2 tile seam lines on package -->
-    <path d="M438 78V122 M438 364V414 M252 246H296 M580 246H624" fill="none" stroke="#7d72a6" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+    <!-- Subtle 2x2 tile seam lines -->
+    <path d="M434 80V124 M434 366V416 M248 248H292 M576 248H620" fill="none" stroke="#b57a54" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
 
-    <!-- Tiny package markings -->
-    <text x="272" y="103" fill="#473751" font-family="monospace" font-size="13" font-weight="700">TALOS-2 · 2×2</text>
-    <text x="536" y="103" fill="#473751" font-family="monospace" font-size="12">5V/3.3V?</text>
+    <!-- Package markings -->
+    <text x="268" y="105" fill="#4f2c1b" font-family="monospace" font-size="13" font-weight="700">TALOS-2 · 2×2</text>
+    <text x="530" y="105" fill="#4f2c1b" font-family="monospace" font-size="12">5V/3.3V?</text>
 
     <!-- Inner cream screen -->
-    <rect x="296" y="122" width="284" height="242" rx="8" fill="#f5f0d8" stroke="#25251f" stroke-width="4.5"/>
+    <rect x="292" y="124" width="284" height="242" rx="8" fill="#fbf9f3" stroke="#1f2433" stroke-width="4.5"/>
 
-    <!-- Mini 4x4 neuron cluster preview in top-left of screen -->
-    <g transform="translate(316 142)">
-      <circle cx="8" cy="8" r="4" fill="#25251f"/>
-      <circle cx="24" cy="8" r="4" fill="none" stroke="#25251f" stroke-width="2.5"/>
-      <circle cx="40" cy="8" r="4" fill="#a94f32"/>
-      <circle cx="56" cy="8" r="4" fill="none" stroke="#25251f" stroke-width="2.5"/>
-      <circle cx="8" cy="24" r="4" fill="none" stroke="#25251f" stroke-width="2.5"/>
-      <circle cx="24" cy="24" r="4" fill="#552d72"/>
-      <circle cx="40" cy="24" r="4" fill="none" stroke="#25251f" stroke-width="2.5"/>
-      <circle cx="56" cy="24" r="4" fill="#25251f"/>
-      <circle cx="8" cy="40" r="4" fill="#a94f32"/>
-      <circle cx="24" cy="40" r="4" fill="none" stroke="#25251f" stroke-width="2.5"/>
-      <circle cx="40" cy="40" r="4" fill="#25251f"/>
-      <circle cx="56" cy="40" r="4" fill="#552d72"/>
-      <!-- Tiny connection lines -->
-      <path d="M12 8H20 M24 12V20 M28 24H36 M40 12V36" fill="none" stroke="#25251f" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Mini 4x4 neuron cluster preview -->
+    <g transform="translate(312 144)">
+      <circle cx="8" cy="8" r="4" fill="#1f2433"/>
+      <circle cx="24" cy="8" r="4" fill="none" stroke="#1f2433" stroke-width="2.5"/>
+      <circle cx="40" cy="8" r="4" fill="#c44e32"/>
+      <circle cx="56" cy="8" r="4" fill="none" stroke="#1f2433" stroke-width="2.5"/>
+      <circle cx="8" cy="24" r="4" fill="none" stroke="#1f2433" stroke-width="2.5"/>
+      <circle cx="24" cy="24" r="4" fill="#2f5d8a"/>
+      <circle cx="40" cy="24" r="4" fill="none" stroke="#1f2433" stroke-width="2.5"/>
+      <circle cx="56" cy="24" r="4" fill="#1f2433"/>
+      <circle cx="8" cy="40" r="4" fill="#c44e32"/>
+      <circle cx="24" cy="40" r="4" fill="none" stroke="#1f2433" stroke-width="2.5"/>
+      <circle cx="40" cy="40" r="4" fill="#1f2433"/>
+      <circle cx="56" cy="40" r="4" fill="#2f5d8a"/>
+      <path d="M12 8H20 M24 12V20 M28 24H36 M40 12V36" fill="none" stroke="#1f2433" stroke-width="1.8" stroke-linecap="round"/>
     </g>
 
-    <!-- Silly ternary weights badge top-right of screen -->
-    <rect x="444" y="140" width="116" height="32" rx="6" fill="#ece4f4" stroke="#25251f" stroke-width="2.5"/>
-    <text x="502" y="161" text-anchor="middle" fill="#25251f" font-family="monospace" font-size="14" font-weight="700">+1  0  −1</text>
+    <!-- Ternary weights badge -->
+    <rect x="440" y="142" width="116" height="32" rx="6" fill="#dceaf9" stroke="#1f2433" stroke-width="2.5"/>
+    <text x="498" y="163" text-anchor="middle" fill="#1f2433" font-family="monospace" font-size="14" font-weight="700">+1  0  −1</text>
 
-    <!-- More complex dual signal trace across screen -->
-    <path d="M318 262 L346 262 L362 216 L382 288 L404 234 L426 250 L448 198 L472 276 L496 226 L520 242 L556 218" fill="none" stroke="#25251f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M318 308 L354 294 L392 316 L432 286 L474 304 L512 278 L556 292" fill="none" stroke="#552d72" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Dual signal trace -->
+    <path d="M314 264 L342 264 L358 218 L378 290 L400 236 L422 252 L444 200 L468 278 L492 228 L516 244 L552 220" fill="none" stroke="#1f2433" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M314 310 L350 296 L388 318 L428 288 L470 306 L508 280 L552 294" fill="none" stroke="#2f5d8a" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- Tiny screen footer note -->
-    <text x="318" y="346" fill="#5e5266" font-family="monospace" font-size="13">64 LIF · 1 ALU</text>
-    <text x="556" y="346" text-anchor="end" fill="#a94f32" font-family="monospace" font-size="13" font-weight="700">busy...</text>
+    <!-- Screen footer -->
+    <text x="314" y="348" fill="#465269" font-family="monospace" font-size="13">64 LIF · 1 ALU</text>
+    <text x="552" y="348" text-anchor="end" fill="#c44e32" font-family="monospace" font-size="13" font-weight="700">busy...</text>
 
-    <!-- Pin-1 orientation dot & package corner marks -->
-    <circle cx="272" cy="392" r="8" fill="#25251f"/>
-    <text x="598" y="398" text-anchor="end" fill="#473751" font-family="monospace" font-size="12">no cache :(</text>
+    <!-- Pin-1 orientation dot & package note -->
+    <circle cx="268" cy="394" r="8" fill="#1f2433"/>
+    <text x="594" y="400" text-anchor="end" fill="#4f2c1b" font-family="monospace" font-size="12">no cache :(</text>
   </g>
 
   <!-- Hand-drawn arrow + "scaled up" -->
-  <path d="M74 148 Q162 84 218 134 L196 112 M218 134 L190 144" fill="none" stroke="#25251f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="56" y="196" fill="#25251f" font-family="monospace" font-size="20" font-weight="700">scaled up</text>
+  <path d="M68 150 Q154 88 212 136 L190 114 M212 136 L184 146" fill="none" stroke="#1f2433" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="198" fill="#1f2433" font-family="monospace" font-size="20" font-weight="700">scaled up</text>
 
   <!-- "more questions" -->
-  <text x="676" y="346" fill="#25251f" font-family="monospace" font-size="20" font-weight="700">more questions</text>
+  <text x="676" y="352" fill="#1f2433" font-family="monospace" font-size="20" font-weight="700">more questions</text>
 
   <!-- "*not to scale" -->
-  <text x="56" y="458" fill="#473751" font-family="monospace" font-size="15">*not to scale</text>
+  <text x="52" y="458" fill="#2c3e5e" font-family="monospace" font-size="15">*not to scale</text>
 </svg>
