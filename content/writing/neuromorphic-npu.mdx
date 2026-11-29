@@ -1,6 +1,6 @@
 ---
-title: "Talos 1: An attempt at neuromorphic chips"
-summary: "A Verilog reservoir design, with a walkthrough of the signal path and results from ten benchmark demos."
+title: "Talos 1: An attempt at giving a chip more braincells than I have"
+summary: "A Verilog reservoir design, with a walkthrough of the signal path and results from ten benchmark demos! (And my pain.)"
 date: 2026-11-12
 tags: [Talos 1, Verilog, ASIC, Neuromorphic computing]
 status: Design report
@@ -21,7 +21,7 @@ import TalosScrollStory from '../../src/components/TalosScrollStory.astro';
 
 <div class="talos-lede">
 
-I made a neuromorphic chip to study how the state of a spiking circuit changes as events arrive
+“I made a fly brain. It's just not a fly brain. Let's see what it can do anyways.”
 
 </div>
 
@@ -63,13 +63,19 @@ The direction demo sends the same three input events in opposite orders.
 
 ## The neuron update rule
 
-Each neuron stores a membrane value, `V`. Think of it as a bucket: incoming current can fill it, the leak drains it, and reaching the threshold makes the neuron fire and empty the bucket. The hardware updates the stored value once per step.
+Each neuron stores a membrane value `V`.
+
+Imagine a bucket with a hole in it. Incoming current fills it, and the leak slowly drains it. If you manage to fill it fast enough to reach a threshold, the neuron screams and empties the entire bucket.
+
+Very sophisticated bucket technology.
+
+The hardware updates the stored value once per step.
 
 <div class="talos-equation" role="math" aria-label="new value equals old value minus leak plus incoming synaptic current, then clamp to eight-bit signed range; if it reaches threshold, emit a spike and reset to zero">
   <span>new value</span><b>=</b><span>old value</span><b>−</b><span>leak</span><b>+</b><span>incoming current</span><span class="equation-foot">Clamp to −128…+127. At or above threshold, emit a spike and reset to zero.</span>
 </div>
 
-With leak enabled, the circuit subtracts `V >>> k` on each update, where `k` is 1, 2, or 3. The shift operates on signed integers.
+With the leak enabled, the circuit subtracts `V >>> k` on each update, where `k` can be 1, 2 or 3. The shift operates on signed integers.
 
 <figure class="talos-figure talos-decay">
   <div class="chart-heading"><span>IMPULSE RESPONSE</span><span>16 simulated steps · leak setting >>> 3</span></div>
@@ -105,7 +111,7 @@ The top-level design connects the SPI peripheral, the register file, and the res
 | `0x06` | Leak mode | `>>> 2` |
 | `0x10–0x1F` | Sixteen signed membrane values | — |
 
-The step can also be triggered by a rising edge on the dedicated `ext_tick` pin. Seven spike outputs go to `uo[1]` through `uo[7]`, eight more to `uio[0]` through `uio[7]`, and the host reads neuron 15’s spike bit over SPI.
+The step can also be triggered by a rising edge on the dedicated `ext_tick` pin. Seven spike outputs go to `uo[1]` through `uo[7]`, eight more to `uio[0]` through `uio[7]`, and the host reads neuron 15’s spike bit over SPI!
 
 `info.yaml` specifies a 16 MHz target clock and a 1×1 tile.
 
@@ -117,7 +123,13 @@ The step can also be triggered by a rising edge on the dedicated `ext_tick` pin.
 
 ## Benchmark results and limitations
 
-The cocotb testbench drives the Verilog top module through its pins and SPI registers in Icarus Verilog. On **22 October 2026**, revision [`9985bf6`](https://github.com/kazenoko-git/Talos/tree/9985bf6) passed **16 tests**: ten benchmark demos, five functional tests, and one direction classifier. The results come from RTL simulation, with Python readouts running on the host where needed. Timing and power on fabricated silicon remain unmeasured.
+The cocotb testbench drives the Verilog top module through its pins and SPI registers in Icarus Verilog.
+
+On **22nd October 2026**, revision [`9985bf6`](https://github.com/kazenoko-git/Talos/tree/9985bf6) passed **16 tests**: ten benchmark demos, five functional tests and one direction classifier.
+
+These results come from RTL simulation, with Python readouts running on the host where needed. Timing and power on actual fabricated silicon remain unmeasured.
+
+Also, passing a test does not necessarily mean the experiment was successful. As you can probably tell from the denoising result, my neurons occasionally make things worse.
 
 <figure class="talos-figure talos-scorecard">
   <div class="chart-heading"><span>BENCHMARK SCORECARD</span><span>Ten demos</span></div>
@@ -135,14 +147,16 @@ The cocotb testbench drives the Verilog top module through its pins and SPI regi
   </div>
 </figure>
 
+### What do these numbers actually mean?
+
 | Demo | Setup and interpretation |
 | --- | --- |
 | Regression | The readout fits a repeated waveform encoded as a quantized pattern across input channels. Evaluation on new waveforms remains open. |
 | Forecasting | One step ahead on a sawtooth with a period of 10 steps. Mean squared error was 0.0361. |
-| Denoising | Both accuracies use the clean signal as the reference. The test assertion checks output length only. |
-| Anomaly detection | The train and test sets both use repetitions of `1010` and `1100`. |
+| Denoising | Both accuracies use the clean signal as the reference. The test assertion checks output length only. Yes, it somehow made the signal noisier. |
+| Anomaly detection | The training and test sets both use repetitions of `1010` and `1100`. |
 | Sensor fusion | The delay stays fixed, so the experiment leaves the range of delays the readout can handle unknown. |
-| Direction / localization | A separate 60-trial classifier also splits repeats of the same two sequences and resets the reservoir before each one. In both tests the final input channel gives the class away. |
+| Direction / localization | A separate 60-trial classifier also splits repeats of the same two sequences and resets the reservoir before each one. In both tests, the final input channel gives the class away. Oops. |
 | Temporal segmentation | The current input directly identifies whether the signal is in a quiet phase or a burst. |
 | Embeddings | Cosine similarity compares the direction of two vectors. Here, the test checks repeatability and separation for one selected pair of patterns. |
 | Control | The test resets the reservoir before each action, clearing any state from earlier actions. |
@@ -158,20 +172,66 @@ The cocotb testbench drives the Verilog top module through its pins and SPI regi
 
 ## A persistent residue in the membrane state
 
-In the impulse test, the membrane value stopped decreasing at 7. With the leak set to shift by three bits, `7 >>> 3` is zero, so subsequent steps subtract nothing. The membrane registers expose this residue even though the spike output stays silent.
+This neuron has attachment issues — like you.
 
-### What I would test next
+I gave a neuron some input and waited for its membrane value to decay to zero.
+
+It didn't. :(
+
+It went down from 21 to 7 and decided that was a perfectly reasonable place to stay until the heat death of the universe.
+
+It turns out that shifting 7 to the right by three bits gives zero. Since the neuron subtracts that result from itself, it no longer decays.
+
+In fact, with this leak setting and no incoming current, membrane values from 0 through 7 are all fixed points.
+
+Which is why it has attachment issues.
+
+Integer attachment issues.
+
+### What I should probably test next (What I probably will 100% not test next)
 
 - Use sequences with the same first and last events and swap the middle events. Compare the readout with an event count baseline.
 - Hold out entire sequence patterns. For each held-out pattern, record the number of trials and how many the classifier gets right with clean timing, jitter, and dropped events.
 - Compare forecasting with persistence, which predicts the last observed value, and compare denoising with a simple temporal filter.
-- Measure the actual critical path, area, and power from the relevant physical-design reports; test the SPI interface on a real board when one is available.
+- Obtain critical-path timing, area, and power estimates from the relevant physical-design reports; test the SPI interface on a real board when one is available.
+
+## Conclusion
+
+So, is this a fly brain?
+
+No.
+
+Is this still a brain?
+
+Also no.
+
+It's just sixteen numbers that influence each other, occasionally scream in binary and take turns using a calculator as if they're in a classroom.
+
+Somehow that's a research problem. Don't ask me how.
+
+But it is interesting! They can retain information about previous inputs, exhibit recurrent dynamics and provide useful states for a software readout.
+
+Some experiments worked.
+
+Some didn't.
+
+Some achieved 100% accuracy because my setup made the task very easy.
+
+And none of this establishes how the design will perform on actual fabricated silicon, yet.
+
+But that's precisely why I wanted to build it.
+
+Anyways, I made another one.
+
+Meet [Talos 2.](https://ivan.wingit.tech/writing/talos-2/)
 
 <a id="the-honest-postcard"></a>
 
 ### Sources and reproducibility
 
-- Talos 1 RTL and tests: [source branch](https://github.com/kazenoko-git/Talos/tree/talos_1).
+Don't trust me. Run it yourself.
+
+- The RTL implementation, simulation tests and benchmark implementations are available in the [Talos 1 source branch](https://github.com/kazenoko-git/Talos/tree/talos_1).
 - To reproduce that simulation from a Talos 1 checkout (with the test dependencies installed):
 
   ```sh
@@ -179,8 +239,11 @@ In the impulse test, the membrane value stopped decreasing at 7. With the leak s
   PATH="../.venv/bin:$PATH" make SIM_BUILD=/tmp/talos1-spiking-review COCOTB_RESULTS_FILE=/tmp/talos1-spiking-review.xml COCOTB_TEST_MODULES=test,test_nn,test_benchmarks
   ```
 
-- Main implementation files: [`lif_neuron.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/lif_neuron.v), [`spiking_reservoir.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/spiking_reservoir.v), [`reg_file.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/reg_file.v), and [`project.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/project.v).
-- Benchmark implementations: [`test_benchmarks.py`](https://github.com/kazenoko-git/Talos/blob/talos_1/test/test_benchmarks.py) and [`test_nn.py`](https://github.com/kazenoko-git/Talos/blob/talos_1/test/test_nn.py).
-- Conceptual background: Maass, Natschläger, and Markram, [“Real-time computing without stable states”](https://doi.org/10.1162/089976602760407955), *Neural Computation*, 2002.
+- The main implementation files are [`lif_neuron.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/lif_neuron.v), [`spiking_reservoir.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/spiking_reservoir.v), [`reg_file.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/reg_file.v), and [`project.v`](https://github.com/kazenoko-git/Talos/blob/talos_1/src/project.v).
+- The benchmark implementations are in [`test_benchmarks.py`](https://github.com/kazenoko-git/Talos/blob/talos_1/test/test_benchmarks.py) and [`test_nn.py`](https://github.com/kazenoko-git/Talos/blob/talos_1/test/test_nn.py).
+- For some conceptual background on why anyone would want to make sixteen numbers scream at each other in the first place:
+  Maass, Natschläger, and Markram, [“Real-time computing without stable states”](https://doi.org/10.1162/089976602760407955), *Neural Computation*, 2002.
+
+Happy experimenting!
 
 </section>
