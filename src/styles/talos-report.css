@@ -248,3 +248,281 @@ body.theme-talos {
 .theme-talos .talos-chapter > .talos-legacy-anchor + h2 {
   margin-top: 0;
 }
+
+/* Talos 2 chapter bands and visual components */
+.talos-chapter-story {
+  background: #f6f1e7;
+}
+.talos-chapter-verification {
+  background: #e2eee9;
+}
+.talos-chapter-silicon {
+  background: #ece4f4;
+}
+.talos-chapter-latency {
+  background: #f5e5dc;
+}
+.talos-chapter-constraints {
+  background: #eee7dc;
+}
+
+.theme-talos .talos-chapter > :is(.talos2-ternary, .talos2-media-slot) {
+  width: min(100%, 880px);
+  margin-inline: auto;
+}
+
+/* Talos 2 interactive scrollytelling enhancements */
+.talos2-architecture .diagram-tiny {
+  font-size: 8.5px;
+  font-weight: 500;
+}
+
+.talos2-architecture .talos2-nocache rect {
+  fill: #f5f0d8;
+  stroke: #9e8da8;
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.talos2-architecture .talos2-nocache.is-active rect {
+  fill: #f8ddd2;
+  stroke: #a94f32;
+  stroke-width: 1.8;
+}
+
+.talos2-architecture .talos2-nocache.is-active text {
+  fill: #753923;
+  font-weight: 700;
+}
+
+.talos2-architecture .talos2-neuron.is-visited circle {
+  fill: #b9c9bc;
+  stroke: #4c6854;
+}
+
+.talos2-architecture .talos2-pipe-stage rect {
+  fill: #fbfaf5;
+  stroke: #858c96;
+  stroke-width: 1.2;
+}
+
+.talos2-architecture .talos2-pipe-stage.is-active rect {
+  fill: #df815e;
+  stroke: #753923;
+  stroke-width: 1.8;
+}
+
+.talos2-architecture .talos2-pipe-stage.is-active text {
+  fill: #fffdf8;
+  font-weight: 700;
+}
+
+.talos2-architecture .talos2-qspi path {
+  fill: none;
+  stroke: #7a7387;
+  stroke-width: 1.8;
+  stroke-dasharray: 5 5;
+}
+
+.talos2-architecture .talos2-qspi.is-active path {
+  stroke: #a94f32;
+  stroke-width: 2.4;
+  animation: signal-flow 0.9s linear infinite;
+}
+
+.talos2-architecture .diagram-telemetry {
+  display: block;
+  margin-top: 6px;
+  font: 600 11px/1.4 var(--mono);
+  color: var(--talos-violet);
+}
+
+.talos2-aside {
+  margin-top: 22px;
+  padding: 18px 20px;
+  background: #fbfaf5;
+  border: 1.5px solid #9778a7;
+  border-left: 5px solid #552d72;
+  border-radius: 6px 14px 6px 14px;
+  box-shadow: 3px 3px 0 #c6bdd1;
+}
+
+.talos2-aside h4 {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 19px;
+  color: var(--talos-violet);
+}
+
+.talos2-aside p:last-child {
+  margin-bottom: 0;
+}
+
+/* Ternary social interaction cards */
+.talos2-ternary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px auto 34px;
+}
+
+.talos2-ternary-card {
+  padding: 16px 18px;
+  background: #fbfaf5;
+  border: 1.5px solid #35283d;
+  border-radius: 8px 18px 8px 18px;
+  box-shadow: 3px 4px 0 #35283d;
+}
+
+.talos2-ternary-card b {
+  display: inline-block;
+  padding: 2px 10px;
+  margin-bottom: 8px;
+  border-radius: 999px;
+  font: 700 15px var(--mono);
+  color: #282333;
+}
+
+.talos2-ternary-pos b {
+  background: #cde3d3;
+  border: 1.5px solid #4c6e56;
+}
+
+.talos2-ternary-neg b {
+  background: #f4d3c6;
+  border: 1.5px solid #a94f32;
+}
+
+.talos2-ternary-zero b {
+  background: #e8def0;
+  border: 1.5px solid #7d6796;
+}
+
+.talos2-ternary-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Media placeholder slots for FPGA footage / GDS layout images */
+.talos2-media-slot {
+  margin: 30px auto 36px;
+  padding: 26px 24px;
+  background: #fbfaf5;
+  border: 2px dashed #7f718d;
+  border-radius: 10px 20px 10px 20px;
+  text-align: center;
+}
+
+.talos2-media-slot .media-slot-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+  background: #e8def0;
+  color: #371a4d;
+  border: 1px solid #9778a7;
+  border-radius: 999px;
+  font: 600 11px var(--mono);
+  text-transform: uppercase;
+}
+
+.talos2-media-slot p {
+  margin: 0 auto;
+  max-width: 54ch;
+  font-size: 14px;
+  color: #5e5266;
+}
+
+/* Custom Talos 2 SVG chart classes */
+.t2-curve-rtl {
+  fill: none;
+  stroke: #552d72;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: chart-draw 2s 150ms ease-out forwards;
+}
+
+.t2-curve-fpga {
+  fill: none;
+  stroke: #a94f32;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+.t2-point-rtl {
+  fill: #ecd18c;
+  stroke: #282333;
+  stroke-width: 2;
+}
+
+.t2-point-fpga {
+  fill: #a94f32;
+  stroke: #fbfaf5;
+  stroke-width: 1.5;
+}
+
+.t2-bar-track {
+  fill: #ece6d9;
+}
+
+.t2-bar-good {
+  fill: #55745d;
+}
+
+.t2-bar-mid {
+  fill: #c49b3f;
+}
+
+.t2-bar-bad {
+  fill: #a94f32;
+}
+
+.t2-bar-violet {
+  fill: #6a468c;
+}
+
+.t2-bar-overflow {
+  fill: #d66a3d;
+  stroke: #753923;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+}
+
+.t2-limit-line {
+  stroke: #282333;
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.talos2-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.talos2-photo-grid img,
+.talos-figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c9c4b7;
+  border-radius: 6px;
+}
+
+@media (max-width: 700px) {
+  .talos2-ternary,
+  .talos2-photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t2-curve-rtl {
+    stroke-dashoffset: 0;
+  }
+}
