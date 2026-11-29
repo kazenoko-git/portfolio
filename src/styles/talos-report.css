@@ -462,6 +462,55 @@ body.theme-talos {
   margin-bottom: 0;
 }
 
+/* Talos 2 Origin Story scrollytelling styles */
+.talos2-origin .origin-quad {
+  fill: #e7eef7;
+  stroke: #7d96b5;
+  stroke-width: 1.5;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.talos2-origin .origin-quad.is-active {
+  fill: #f6c9a5;
+  stroke: #1f2433;
+  stroke-width: 2.5;
+}
+
+.talos2-origin .origin-ternary rect {
+  fill: #fbfaf5;
+  stroke: #9aa7b8;
+  stroke-width: 1.5;
+  transition: fill 220ms ease, stroke 220ms ease;
+}
+
+.talos2-origin .origin-ternary.is-active rect {
+  fill: #dceaf9;
+  stroke: #1f2433;
+  stroke-width: 2.5;
+}
+
+.talos2-origin .talos-architecture-text h2 {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.8vw, 34px);
+  line-height: 1.15;
+  border: 0;
+  padding: 0;
+  scroll-margin-top: 90px;
+}
+
+.talos2-origin .diagram-telemetry {
+  display: block;
+  margin-top: 6px;
+  font: 600 11px/1.4 var(--mono);
+  color: #244670;
+}
+
+.talos2-origin .diagram-tiny {
+  font-size: 9px;
+  font-weight: 500;
+}
+
 /* Ternary social interaction cards */
 .talos2-ternary {
   display: grid;
