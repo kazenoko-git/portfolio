@@ -8,7 +8,7 @@ draft: false
 featured: true
 featuredOrder: 1
 cover: /images/projects/talos-2-chip.svg
-coverAlt: Hand-drawn illustration of the scaled-up Talos 2 chip with 40 pins, an external SRAM chip on four QSPI wires, and captions reading scaled up, more questions, and *not to scale.
+coverAlt: Hand-drawn illustration of the scaled-up Talos 2 chip in warm apricot on a blueprint sky background, with 40 pins, an external SRAM chip on four QSPI wires, and captions reading scaled up, more questions, and *not to scale.
 coverCaption: Talos 2 cover illustration. Scaled up, more questions, *not to scale.
 links:
   - label: Talos 2 — 5 V implementation (main)
@@ -60,6 +60,34 @@ Meet Talos 2.
 
 It has four times as many neurons, programmable connections, external memory and considerably more things that can go wrong.
 
+<figure class="talos-figure">
+  <div class="chart-heading"><span>THE ARCHITECTURAL DETOUR</span><span>How a 1×1 tile became a 2×2 tile (with one week lost along the way)</span></div>
+  <svg viewBox="0 0 760 150" role="img" aria-labelledby="t2-evo-title t2-evo-desc">
+    <title id="t2-evo-title">Evolution from Talos 1 through an abandoned dense NPU detour to Talos 2</title>
+    <desc id="t2-evo-desc">Three-step flow: Talos 1 with 16 fixed LIF neurons on a 1x1 tile, a crossed-out detour building a regular dense NPU for a week, and Talos 2 with 64 programmable LIF neurons and external QSPI SRAM on a 2x2 tile.</desc>
+    {/* Box 1: Talos 1 */}
+    <rect x="18" y="24" width="206" height="96" rx="10" fill="#ecd18c" stroke="#1f2433" stroke-width="2" />
+    <text x="121" y="52" text-anchor="middle" class="t2-svg-dark">TALOS 1 (1×1 tile)</text>
+    <text x="121" y="74" text-anchor="middle" class="t2-svg-note">16 fixed LIF neurons</text>
+    <text x="121" y="92" text-anchor="middle" class="t2-svg-note">INT8 on-chip · 1.0 µs/step</text>
+    {/* Arrow 1 */}
+    <path d="M224 72 H268 M260 65 L268 72 L260 79" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    {/* Box 2: Dense NPU Detour (crossed out) */}
+    <rect x="274" y="24" width="206" height="96" rx="10" fill="#f5e5dc" stroke="#a94f32" stroke-width="2" stroke-dasharray="6 4" />
+    <text x="377" y="52" text-anchor="middle" class="t2-svg-dark">REGULAR NPU DETOUR</text>
+    <text x="377" y="74" text-anchor="middle" class="t2-svg-note">~1 week lost</text>
+    <text x="377" y="92" text-anchor="middle" class="t2-svg-note">"wait… not neuromorphic"</text>
+    <path d="M294 106 L460 36" stroke="#a94f32" stroke-width="2.5" stroke-opacity="0.55" stroke-linecap="round" />
+    {/* Arrow 2 */}
+    <path d="M480 72 H524 M516 65 L524 72 L516 79" fill="none" stroke="#1f2433" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    {/* Box 3: Talos 2 */}
+    <rect x="530" y="24" width="212" height="96" rx="10" fill="#cfe0f5" stroke="#1f2433" stroke-width="2" />
+    <text x="636" y="52" text-anchor="middle" class="t2-svg-dark">TALOS 2 (2×2 tile)</text>
+    <text x="636" y="74" text-anchor="middle" class="t2-svg-note">64×8 programmable LIF</text>
+    <text x="636" y="92" text-anchor="middle" class="t2-svg-note">INT16 + ext. QSPI SRAM</text>
+  </svg>
+</figure>
+
 Apparently, the architecture went wrong too, cause in my blind desire to perfect this neuromorphic NPU...
 
 ## I accidentally started designing a regular NPU...
@@ -108,12 +136,6 @@ Not necessarily 512 active synapses, because some of them can be disabled.
 
 And this time, the ternary connections were *programmable*.
 
-WELCOME MICROSOFT.
-
-They have just made me BigHard.
-
-Sorry. [Refer to Microsoft's BitNet b1.58.]
-
 ESSENTIALLY:
 
 Each connection can now be programmed to be:
@@ -145,22 +167,22 @@ The difference is that we can now tell the neurons how to interact without rewri
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>EXTERNAL SRAM NETWORK IMAGE</span><span>1,152 bytes total (inside 128 KiB address space)</span></div>
-  <svg viewBox="0 0 760 150" role="img" aria-labelledby="t2-mem-title t2-mem-desc">
+  <svg viewBox="0 0 760 148" role="img" aria-labelledby="t2-mem-title t2-mem-desc">
     <title id="t2-mem-title">Talos 2 1,152-byte external SRAM memory map</title>
     <desc id="t2-mem-desc">Proportional segmented bar showing 512 bytes for the connection graph (44.4%), 512 bytes for neuron parameters (44.4%), and 128 bytes for signed 16-bit membrane states (11.1%).</desc>
-    <rect x="24" y="34" width="316" height="54" rx="6" class="t2-bar-violet" />
-    <rect x="344" y="34" width="316" height="54" rx="6" class="t2-bar-good" />
-    <rect x="664" y="34" width="72" height="54" rx="6" class="t2-bar-mid" />
-    <text x="182" y="58" textAnchor="middle" fill="#fbfaf5" fontSize="13" fontWeight="700">CONNECTION GRAPH</text>
-    <text x="182" y="76" textAnchor="middle" fill="#ece4f4" fontSize="11">512 bytes (64 × 8 slots)</text>
-    <text x="502" y="58" textAnchor="middle" fill="#fbfaf5" fontSize="13" fontWeight="700">NEURON PARAMETERS</text>
-    <text x="502" y="76" textAnchor="middle" fill="#e2eee9" fontSize="11">512 bytes (threshold, leak, gain, bias)</text>
-    <text x="700" y="58" textAnchor="middle" fill="#282333" fontSize="11" fontWeight="700">MEM</text>
-    <text x="700" y="74" textAnchor="middle" fill="#282333" fontSize="10">128 B</text>
-    <text class="chart-label" x="24" y="116">0x0000</text>
-    <text class="chart-label" x="344" y="116">512 B</text>
-    <text class="chart-label" x="664" y="116">1,024 B</text>
-    <text class="chart-label" x="736" y="116" textAnchor="end">1,152 B</text>
+    <rect x="20" y="28" width="314" height="58" rx="6" class="t2-bar-violet" />
+    <rect x="340" y="28" width="314" height="58" rx="6" class="t2-bar-good" />
+    <rect x="660" y="28" width="80" height="58" rx="6" class="t2-bar-mid" />
+    <text x="177" y="53" text-anchor="middle" class="t2-svg-title">CONNECTION GRAPH</text>
+    <text x="177" y="72" text-anchor="middle" class="t2-svg-sub">512 bytes (64 × 8 slots)</text>
+    <text x="497" y="53" text-anchor="middle" class="t2-svg-title">NEURON PARAMETERS</text>
+    <text x="497" y="72" text-anchor="middle" class="t2-svg-sub">512 bytes (thresh, leak, gain, bias)</text>
+    <text x="700" y="53" text-anchor="middle" class="t2-svg-dark">MEM</text>
+    <text x="700" y="71" text-anchor="middle" class="t2-svg-dark">128 B</text>
+    <text class="chart-label" x="20" y="116">0x0000</text>
+    <text class="chart-label" x="340" y="116">512 B</text>
+    <text class="chart-label" x="660" y="116">1,024 B</text>
+    <text class="chart-label" x="740" y="116" text-anchor="end">1,152 B</text>
   </svg>
   <figcaption>Each neuron gets 8 bytes of graph slots, 8 bytes of parameters, and 2 bytes of signed 16-bit membrane state — all fetched over 4-wire QSPI.</figcaption>
 </figure>
@@ -181,18 +203,18 @@ The difference is that we can now tell the neurons how to interact without rewri
 
 Talos 2 was evaluated using a shared, frozen reservoir image.
 
-Rather than changing the entire graph for every experiment, I wanted to see what the same network could do across different temporal tasks.
+Rather than changing the entire graph for every experiment, I wanted to see what the same network could do across eight different temporal tasks:
 
-These included:
-
-- Delayed recall
-- Event order
-- Interval recognition
-- XOR
-- Coincidence detection
-- Burst recognition
-- Rhythm anomaly detection
-- Pulse parity
+<div class="talos2-task-grid" role="list" aria-label="Eight temporal tasks evaluated on the frozen reservoir image">
+  <div class="talos2-task-card" role="listitem"><strong>Delayed recall</strong><span>Remember an earlier pulse after a gap.</span></div>
+  <div class="talos2-task-card" role="listitem"><strong>Event order</strong><span>Tell which channel fired first.</span></div>
+  <div class="talos2-task-card" role="listitem"><strong>Interval recognition</strong><span>Distinguish short vs. long delays.</span></div>
+  <div class="talos2-task-card" role="listitem"><strong>Temporal XOR</strong><span>Compare two events separated in time.</span></div>
+  <div class="talos2-task-card" role="listitem"><strong>Coincidence</strong><span>Spot inputs arriving together.</span></div>
+  <div class="talos2-task-card" role="listitem"><strong>Burst recognition</strong><span>Separate dense clusters from single spikes.</span></div>
+  <div class="talos2-task-card" role="listitem"><strong>Rhythm anomaly</strong><span>Flag when a steady beat breaks.</span></div>
+  <div class="talos2-task-card" role="listitem"><strong>Pulse parity</strong><span>Count odd vs. even event trains.</span></div>
+</div>
 
 But before celebrating its intelligence, there's a rather important question.
 
@@ -259,16 +281,12 @@ The XOR experiment was repeated while independently removing marker events at di
     <desc id="t2-xor-desc">RTL accuracy declines smoothly from 100% at 0% marker loss to 98.33% at 10%, 95.88% at 25%, 92.21% at 50%, and 84.88% at 100%. The smaller 128-stream physical FPGA replay closely tracks the same curve from 100% down to 85.94%.</desc>
     <path class="chart-grid" d="M84 40H712 M84 85H712 M84 130H712 M84 175H712 M84 220H712" />
     <path class="chart-axis" d="M84 28V220H712" />
-    <text class="chart-label" x="40" y="44">100%</text>
-    <text class="chart-label" x="46" y="89">95%</text>
-    <text class="chart-label" x="46" y="134">90%</text>
-    <text class="chart-label" x="46" y="179">85%</text>
-    <text class="chart-label" x="46" y="224">80%</text>
-    {/* X positions: 0%=116, 10%=176, 25%=266, 50%=416, 100%=686 */}
-    {/* Y scale: 100%=40, 80%=220 -> 9px per 1% */}
-    {/* RTL: 100->40, 98.33->55, 95.88->77, 92.21->110, 84.88->176 */}
+    <text class="chart-label" x="72" y="44" text-anchor="end">100%</text>
+    <text class="chart-label" x="72" y="89" text-anchor="end">95%</text>
+    <text class="chart-label" x="72" y="134" text-anchor="end">90%</text>
+    <text class="chart-label" x="72" y="179" text-anchor="end">85%</text>
+    <text class="chart-label" x="72" y="224" text-anchor="end">80%</text>
     <path class="t2-curve-rtl" d="M116 40 L176 55 L266 77 L416 110 L686 176" />
-    {/* FPGA: 100->40, 98.44->54, 94.53->89, 89.06->138, 85.94->167 */}
     <path class="t2-curve-fpga" d="M116 40 L176 54 L266 89 L416 138 L686 167" />
     <circle class="t2-point-rtl" cx="116" cy="40" r="6" />
     <circle class="t2-point-rtl" cx="176" cy="55" r="6" />
@@ -280,13 +298,13 @@ The XOR experiment was repeated while independently removing marker events at di
     <circle class="t2-point-fpga" cx="266" cy="89" r="4" />
     <circle class="t2-point-fpga" cx="416" cy="138" r="4" />
     <circle class="t2-point-fpga" cx="686" cy="167" r="4" />
-    <text class="chart-label" x="116" y="246" textAnchor="middle">0%</text>
-    <text class="chart-label" x="176" y="246" textAnchor="middle">10%</text>
-    <text class="chart-label" x="266" y="246" textAnchor="middle">25%</text>
-    <text class="chart-label" x="416" y="246" textAnchor="middle">50%</text>
-    <text class="chart-label" x="686" y="246" textAnchor="middle">100% loss</text>
-    <text class="chart-label" x="676" y="198" textAnchor="end">RTL: 84.88%</text>
-    <text class="chart-label" x="676" y="155" textAnchor="end">FPGA: 85.94%</text>
+    <text class="chart-label" x="116" y="246" text-anchor="middle">0%</text>
+    <text class="chart-label" x="176" y="246" text-anchor="middle">10%</text>
+    <text class="chart-label" x="266" y="246" text-anchor="middle">25%</text>
+    <text class="chart-label" x="416" y="246" text-anchor="middle">50%</text>
+    <text class="chart-label" x="686" y="246" text-anchor="middle">100% loss</text>
+    <text class="chart-label" x="676" y="198" text-anchor="end">RTL: 84.88%</text>
+    <text class="chart-label" x="676" y="155" text-anchor="end">FPGA: 85.94%</text>
   </svg>
   <figcaption>Both curves reflect classification accuracy on the synthetic XOR workload — RTL and FPGA matched the software reference on 100% of predictions, including the wrong ones.</figcaption>
 </figure>
@@ -353,18 +371,21 @@ The run took 658.5 seconds, including diagnostic reads and remote communication.
 
 This experiment validates the processor on a physical FPGA, but it does not validate the final ASIC, external SRAM chip or carrier board.
 
-Anyways: here's a few pics of the seven-segment display dancing because I did not program it to display anything at all.
+Anyways: here's a pic of the seven-segment display dancing because I did not program it to display anything at all.
 
 At least SOMETHING was having fun.
 
+{/* Save your 16:00:06 fpgas.online screenshot to /public/images/talos-2/fpga-7seg.png and replace this slot with:
 <figure class="talos-figure">
-  <div class="chart-heading"><span>FABRICFOX ICE40UP5K · FPGAS.ONLINE</span><span>Board fpga-4 · 20 MHz core · 250 kHz RP2350 SPI</span></div>
-  <div class="talos2-photo-grid">
-    <img src="/images/talos-2/fpga-live.jpg" alt="Remote webcam feed of Tiny Tapeout FPGA emulation board 4 showing the green seven-segment display glowing while hex spike data streams through the RP2350 MicroPython REPL" loading="lazy" />
-    <img src="/images/talos-2/fpga-comparison.jpg" alt="Talos 2 FPGA vs software verification summary showing 704 episodes compared, 51,392 spike vectors checked, and 704 out of 704 matching task predictions" loading="lazy" />
-  </div>
-  <figcaption>Left: the unprogrammed seven-segment display having the time of its life while <code>TALOS_BATCH_CHUNK_OK</code> streams over the RP2350 REPL. Right: the archived 704/704 bit-exact FPGA vs. software comparison.</figcaption>
+  <div class="chart-heading"><span>FABRICFOX ICE40UP5K · FPGAS.ONLINE</span><span>Board fpga-4 · unprogrammed seven-segment display</span></div>
+  <img src="/images/talos-2/fpga-7seg.png" alt="Remote webcam feed of TT FPGA emulation board 4 showing the green seven-segment display glowing while hex data streams in the REPL" loading="lazy" />
+  <figcaption>The unprogrammed seven-segment display vibing in the dark while the RP2350 streams hex over SPI.</figcaption>
 </figure>
+*/}
+<div class="talos2-media-slot">
+  <span class="media-slot-badge">Drop in your FPGA screenshot</span>
+  <p>Save your <code>16:00:06</code> board-4 screenshot as <code>public/images/talos-2/fpga-7seg.png</code> and uncomment the figure above.</p>
+</div>
 
 ## My brain got defeated by basic statistics
 
@@ -385,21 +406,20 @@ I then compared it with some considerably less elaborate approaches.
   <svg viewBox="0 0 760 205" role="img" aria-labelledby="t2-har-title t2-har-desc">
     <title id="t2-har-title">UCI Human Activity Recognition test accuracy comparison</title>
     <desc id="t2-har-desc">Horizontal bar chart showing Analog sensor moments (12 features) at 84.80%, Encoded event moments (24 features) at 76.18%, and Talos 2 frozen reservoir (64 features) at 70.89%.</desc>
-    {/* Row 1: 84.80% -> 460 * 0.848 = 390 */}
     <text class="chart-label" x="20" y="42">Analog sensor moments (12 feat.)</text>
-    <rect x="260" y="24" width="430" height="28" rx="6" class="t2-bar-track" />
-    <rect x="260" y="24" width="365" height="28" rx="6" class="t2-bar-good" />
-    <text class="chart-label" x="702" y="43" fontWeight="700">84.80%</text>
-    {/* Row 2: 76.18% -> 430 * 0.7618 = 328 */}
+    <rect x="260" y="24" width="420" height="28" rx="6" class="t2-bar-track" />
+    <rect x="260" y="24" width="356" height="28" rx="6" class="t2-bar-good" />
+    <text class="t2-svg-dark" x="740" y="43" text-anchor="end">84.80%</text>
+
     <text class="chart-label" x="20" y="102">Encoded event moments (24 feat.)</text>
-    <rect x="260" y="84" width="430" height="28" rx="6" class="t2-bar-track" />
-    <rect x="260" y="84" width="328" height="28" rx="6" class="t2-bar-mid" />
-    <text class="chart-label" x="702" y="103" fontWeight="700">76.18%</text>
-    {/* Row 3: 70.89% -> 430 * 0.7089 = 305 */}
+    <rect x="260" y="84" width="420" height="28" rx="6" class="t2-bar-track" />
+    <rect x="260" y="84" width="320" height="28" rx="6" class="t2-bar-mid" />
+    <text class="t2-svg-dark" x="740" y="103" text-anchor="end">76.18%</text>
+
     <text class="chart-label" x="20" y="162">My elaborate brain (64 feat.)</text>
-    <rect x="260" y="144" width="430" height="28" rx="6" class="t2-bar-track" />
-    <rect x="260" y="144" width="305" height="28" rx="6" class="t2-bar-bad" />
-    <text class="chart-label" x="702" y="163" fontWeight="700">70.89%</text>
+    <rect x="260" y="144" width="420" height="28" rx="6" class="t2-bar-track" />
+    <rect x="260" y="144" width="298" height="28" rx="6" class="t2-bar-bad" />
+    <text class="t2-svg-dark" x="740" y="163" text-anchor="end">70.89%</text>
   </svg>
   <figcaption>Frozen reservoir image reused without task-specific graph training or tuning against test labels.</figcaption>
 </figure>
@@ -550,15 +570,14 @@ They did not.
     <title id="t2-lat-title">Talos 1 versus Talos 2 network-step latency</title>
     <desc id="t2-lat-desc">Scale comparison showing Talos 1 at 1.0 microsecond (16 cycles at 16 MHz) as a tiny sliver next to Talos 2 at 582.4 microseconds (23,296 cycles at 40 MHz) — 582 times slower per step.</desc>
     <text class="chart-label" x="20" y="42">Talos 1 (16 neurons)</text>
-    <rect x="200" y="24" width="460" height="28" rx="6" class="t2-bar-track" />
-    {/* 1 / 582.4 * 460 = ~0.8px, render 3px minimum visible sliver */}
+    <rect x="200" y="24" width="520" height="28" rx="6" class="t2-bar-track" />
     <rect x="200" y="24" width="3" height="28" rx="1.5" class="t2-bar-good" />
-    <text class="chart-label" x="214" y="43" fontWeight="700">1.0 µs (16 cycles)</text>
+    <text class="t2-svg-dark" x="214" y="43">1.0 µs (16 cycles)</text>
 
     <text class="chart-label" x="20" y="104">Talos 2 (64 neurons)</text>
-    <rect x="200" y="86" width="460" height="28" rx="6" class="t2-bar-bad" />
-    <text x="430" y="105" textAnchor="middle" fill="#fbfaf5" fontSize="13" fontWeight="700">582.4 µs (23,296 cycles) · 582× slower</text>
-    <text class="chart-label" x="200" y="138">That tiny green sliver on the top row is not a rendering bug.</text>
+    <rect x="200" y="86" width="520" height="28" rx="6" class="t2-bar-bad" />
+    <text x="460" y="104" text-anchor="middle" class="t2-svg-title">582.4 µs (23,296 cycles) · 582× slower</text>
+    <text class="t2-svg-note" x="200" y="138">That tiny green sliver on the top row is not a rendering bug.</text>
   </svg>
   <figcaption>Even normalised by neuron count, Talos 2 delivers ~146× lower neuron-update throughput than Talos 1.</figcaption>
 </figure>
@@ -620,15 +639,15 @@ The selected architecture transfers approximately **1,280 bytes of payload** per
   <svg viewBox="0 0 760 132" role="img" aria-labelledby="t2-bw-title t2-bw-desc">
     <title id="t2-bw-title">Per-step external SRAM payload traffic breakdown</title>
     <desc id="t2-bw-desc">Segmented bar showing 512 bytes graph reads (40%), 512 bytes parameter reads (40%), 128 bytes membrane reads (10%), and 128 bytes membrane writes (10%) per network step.</desc>
-    <rect x="24" y="28" width="280" height="48" rx="6" class="t2-bar-violet" />
-    <rect x="308" y="28" width="280" height="48" rx="6" class="t2-bar-good" />
-    <rect x="592" y="28" width="70" height="48" rx="6" class="t2-bar-mid" />
-    <rect x="666" y="28" width="70" height="48" rx="6" class="t2-bar-bad" />
-    <text x="164" y="57" textAnchor="middle" fill="#fbfaf5" fontSize="12" fontWeight="700">512 B graph read</text>
-    <text x="448" y="57" textAnchor="middle" fill="#fbfaf5" fontSize="12" fontWeight="700">512 B param read</text>
-    <text x="627" y="57" textAnchor="middle" fill="#282333" fontSize="10" fontWeight="700">128 B R</text>
-    <text x="701" y="57" textAnchor="middle" fill="#fbfaf5" fontSize="10" fontWeight="700">128 B W</text>
-    <text class="chart-label" x="24" y="106">Every single timestep drags 1,280+ bytes across a 4-wire serial bus before the math can finish.</text>
+    <rect x="20" y="24" width="282" height="48" rx="6" class="t2-bar-violet" />
+    <rect x="308" y="24" width="282" height="48" rx="6" class="t2-bar-good" />
+    <rect x="596" y="24" width="70" height="48" rx="6" class="t2-bar-mid" />
+    <rect x="672" y="24" width="70" height="48" rx="6" class="t2-bar-bad" />
+    <text x="161" y="52" text-anchor="middle" class="t2-svg-title">512 B graph read</text>
+    <text x="449" y="52" text-anchor="middle" class="t2-svg-title">512 B param read</text>
+    <text x="631" y="52" text-anchor="middle" class="t2-svg-dark">128 B R</text>
+    <text x="707" y="52" text-anchor="middle" class="t2-svg-title">128 B W</text>
+    <text class="t2-svg-note" x="20" y="104">Every single timestep drags 1,280+ bytes across a 4-wire serial bus before the math can finish.</text>
   </svg>
 </figure>
 
@@ -707,22 +726,20 @@ The available core area is approximately **223,686 µm²**.
   <svg viewBox="0 0 760 205" role="img" aria-labelledby="t2-area-title t2-area-desc">
     <title id="t2-area-title">Talos 2 silicon core area budget comparison</title>
     <desc id="t2-area-desc">Bar chart comparing available core area of 223,686 square micrometres against the 5 V variant (113,235 square micrometres, 50.6%), the 3.3 V variant (136,004 square micrometres, 60.8%), and a hypothetical 4-engine design exceeding 301,000 square micrometres beyond the tile boundary.</desc>
-    {/* Scale: 320,000 um2 = 470px; 223,686 um2 = 328.5px -> x = 220 + 328.5 = 548.5 */}
     <text class="chart-label" x="20" y="46">5 V implementation</text>
-    <rect x="220" y="28" width="166" height="28" rx="6" class="t2-bar-good" />
-    <text class="chart-label" x="396" y="47">113,235 µm² (50.6%)</text>
+    <rect x="210" y="28" width="166" height="28" rx="6" class="t2-bar-good" />
+    <text class="chart-label" x="386" y="47">113,235 µm² (50.6%)</text>
 
     <text class="chart-label" x="20" y="102">3.3 V implementation</text>
-    <rect x="220" y="84" width="200" height="28" rx="6" class="t2-bar-violet" />
-    <text class="chart-label" x="430" y="103">136,004 µm² (60.8%)</text>
+    <rect x="210" y="84" width="200" height="28" rx="6" class="t2-bar-violet" />
+    <text class="chart-label" x="420" y="103">136,004 µm² (60.8%)</text>
 
     <text class="chart-label" x="20" y="158">4× complete engines</text>
-    <rect x="220" y="140" width="442" height="28" rx="6" class="t2-bar-overflow" />
-    <text x="441" y="159" textAnchor="middle" fill="#fbfaf5" fontSize="12" fontWeight="700">&gt; 301,000 µm² (does not fit)</text>
+    <rect x="210" y="140" width="442" height="28" rx="6" class="t2-bar-overflow" />
+    <text x="431" y="158" text-anchor="middle" class="t2-svg-title">&gt; 301,000 µm² (does not fit)</text>
 
-    {/* Tile limit line */}
-    <line x1="549" y1="16" x2="549" y2="180" class="t2-limit-line" />
-    <text class="chart-label" x="556" y="26" fontWeight="700">Tile limit: 223,686 µm²</text>
+    <line x1="539" y1="16" x2="539" y2="180" class="t2-limit-line" />
+    <text class="t2-svg-dark" x="548" y="26">Tile limit: 223,686 µm²</text>
   </svg>
   <figcaption>Preliminary synthesis-based screening estimates — even 64 bytes of separate staging flip-flops alone cost ~32,600 µm² before access logic.</figcaption>
 </figure>
@@ -773,6 +790,28 @@ Who could have possibly predicted this?
 
 (Every computer architect.)
 
+<figure class="talos-figure">
+  <div class="chart-heading"><span>THE SILICON TRADE-OFF TRIANGLE</span><span>Pick two — physics takes the third</span></div>
+  <svg viewBox="0 0 760 220" role="img" aria-labelledby="t2-tri-title t2-tri-desc">
+    <title id="t2-tri-title">Engineering constraint triangle for Talos 2</title>
+    <desc id="t2-tri-desc">Triangle showing Programmability (64x8 ternary + INT16) at top, Tiny Area (2x2 GF180 tile) at bottom left, and High Throughput (microsecond steps) at bottom right, with Talos 2 positioned firmly on the edge between Programmability and Tiny Area while sacrificing throughput.</desc>
+    <polygon points="380,32 180,178 580,178" fill="#e5edf8" fill-opacity="0.55" stroke="#1f2433" stroke-width="2" />
+    {/* Active edge highlight: Programmability <-> Tiny Area */}
+    <line x1="380" y1="32" x2="180" y2="178" stroke="#4d7358" stroke-width="5" stroke-linecap="round" />
+    {/* Talos 2 marker on that edge */}
+    <circle cx="280" cy="105" r="10" fill="#f6c9a5" stroke="#1f2433" stroke-width="2.5" />
+    <text x="165" y="98" text-anchor="middle" class="t2-svg-dark">TALOS 2 LIVES HERE</text>
+    <text x="165" y="114" text-anchor="middle" class="t2-svg-note">programmable + fits tile</text>
+    {/* Vertices */}
+    <circle cx="380" cy="32" r="7" fill="#355c8a" />
+    <text x="380" y="18" text-anchor="middle" class="t2-svg-dark">PROGRAMMABILITY (64×8 + INT16)</text>
+    <circle cx="180" cy="178" r="7" fill="#4d7358" />
+    <text x="180" y="202" text-anchor="middle" class="t2-svg-dark">TINY AREA (2×2 tile)</text>
+    <circle cx="580" cy="178" r="7" fill="#a94f32" />
+    <text x="580" y="202" text-anchor="middle" class="t2-svg-dark">SPEED (blocked by QSPI)</text>
+  </svg>
+</figure>
+
 The current architecture prioritises programmability and fitting the design into the available area.
 
 Its external memory organisation avoids storing the complete programmable network in expensive on-chip flip-flops, but introduces substantial transfer overhead.
@@ -814,16 +853,15 @@ The older routed 5 V design's nominal power report estimates approximately **23.
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>NOMINAL 5 V POWER ESTIMATE</span><span>23.468 mW total · 40 MHz · 25°C (core only)</span></div>
-  <svg viewBox="0 0 760 130" role="img" aria-labelledby="t2-pwr-title t2-pwr-desc">
+  <svg viewBox="0 0 760 128" role="img" aria-labelledby="t2-pwr-title t2-pwr-desc">
     <title id="t2-pwr-title">Nominal 5 V core power breakdown</title>
     <desc id="t2-pwr-desc">Stacked bar showing sequential logic at 13.588 mW (57.9%), clock network at 9.289 mW (39.6%), and combinational logic at 0.592 mW (2.5%).</desc>
-    {/* Total width 712px: 57.9% = 412, 39.6% = 282, 2.5% = 18 */}
-    <rect x="24" y="28" width="412" height="46" rx="6" class="t2-bar-violet" />
-    <rect x="440" y="28" width="276" height="46" rx="6" class="t2-bar-mid" />
-    <rect x="720" y="28" width="16" height="46" rx="4" class="t2-bar-good" />
-    <text x="230" y="56" textAnchor="middle" fill="#fbfaf5" fontSize="12" fontWeight="700">Sequential: 13.588 mW (57.9%)</text>
-    <text x="578" y="56" textAnchor="middle" fill="#282333" fontSize="12" fontWeight="700">Clock: 9.289 mW (39.6%)</text>
-    <text class="chart-label" x="736" y="102" textAnchor="end">Combinational logic: 0.592 mW (2.5%) — the tiny green sliver on the right</text>
+    <rect x="20" y="24" width="414" height="46" rx="6" class="t2-bar-violet" />
+    <rect x="440" y="24" width="278" height="46" rx="6" class="t2-bar-mid" />
+    <rect x="724" y="24" width="16" height="46" rx="4" class="t2-bar-good" />
+    <text x="227" y="51" text-anchor="middle" class="t2-svg-title">Sequential: 13.588 mW (57.9%)</text>
+    <text x="579" y="51" text-anchor="middle" class="t2-svg-dark">Clock: 9.289 mW (39.6%)</text>
+    <text class="t2-svg-note" x="740" y="100" text-anchor="end">Combinational logic: 0.592 mW (2.5%) — the tiny green sliver on the right</text>
   </svg>
   <figcaption>Estimated from assumed switching activity for the older 5 V layout only; excludes SRAM, host, pads, regulators, and 3.3 V variant.</figcaption>
 </figure>
