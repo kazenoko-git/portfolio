@@ -123,9 +123,26 @@ const billboardItems = Array.from(
       </button>
     </aside>
     <div class="journey-intro" data-journey-intro>
-      <div class="journey-name" data-journey-name>
-        Ivan Samuel
-      </div>
+      <svg
+        class="journey-name"
+        data-journey-name
+        viewBox="0 0 500 100"
+        role="img"
+        aria-label="Ivan Samuel"
+      >
+        <defs>
+          <path id="journey-name-edge" d="M12 76 Q250 38 488 76" />
+        </defs>
+        <text>
+          <textPath
+            href="#journey-name-edge"
+            startOffset="50%"
+            text-anchor="middle"
+          >
+            Ivan Samuel
+          </textPath>
+        </text>
+      </svg>
       <a
         href="#city-ascent"
         class="journey-scroll"
@@ -158,7 +175,7 @@ const billboardItems = Array.from(
 <style>
   .billboard-popup:not([hidden]) {
     z-index: 2002;
-    inset: 50% auto auto 50%;
+    inset: auto auto max(72px, calc(56px + env(safe-area-inset-bottom))) 50%;
     display: grid;
     grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
     align-items: center;
@@ -167,7 +184,7 @@ const billboardItems = Array.from(
     max-height: min(17rem, calc(100svh - 6rem));
     padding: 0.8rem;
     overflow: auto;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
   }
 
   .billboard-popup:has(.billboard-popup-cover[hidden]) {
@@ -248,25 +265,22 @@ const billboardItems = Array.from(
 
   .journey-name {
     position: absolute;
-    top: clamp(6.5rem, 15svh, 10rem);
+    top: clamp(5.5rem, 13svh, 9rem);
     left: 50%;
-    width: max-content;
-    color: #eef4e6;
-    font: 700 clamp(2.1rem, 4vw, 3rem)/1 var(--display);
+    width: min(25rem, calc(100% - 2rem));
+    fill: #eef4e6;
+    font: 700 58px var(--display);
     letter-spacing: -0.045em;
-    text-shadow: 0 2px 8px #0b100f;
-    transform: translateX(-50%) perspective(240px) rotateX(-38deg);
+    filter: drop-shadow(0 2px 6px #0b100f);
+    transform: translateX(-50%);
   }
 
   .is-live .journey-name[data-projected] {
-    inset: 0 auto auto 0;
-    display: grid;
-    place-items: center;
-    width: 520px;
-    height: 100px;
-    transform: var(--name-projection);
-    transform-origin: 0 0;
-    font-size: 82px;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
+    font-size: clamp(2rem, 4vw, 3.2rem);
   }
 
   .journey-scroll {
@@ -288,6 +302,10 @@ const billboardItems = Array.from(
   }
 
   @media (max-width: 600px) {
+    .billboard-popup:not([hidden]) {
+      bottom: max(128px, calc(104px + env(safe-area-inset-bottom)));
+    }
+
     .journey-scroll {
       bottom: max(64px, calc(40px + env(safe-area-inset-bottom)));
     }

@@ -64,7 +64,8 @@ export function startJourney() {
   )!;
   const controls = root.querySelector<HTMLElement>('.journey-bottom')!;
   const intro = root.querySelector<HTMLElement>('[data-journey-intro]');
-  const name = root.querySelector<HTMLElement>('[data-journey-name]');
+  const name = root.querySelector<SVGSVGElement>('[data-journey-name]');
+  const nameEdge = name?.querySelector('path');
   const portraitGrid = profile.querySelector<HTMLElement>(
     '[data-portrait-grid]',
   )!;
@@ -155,27 +156,28 @@ export function startJourney() {
       width !== canvas.clientWidth || height !== canvas.clientHeight;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    if (resized && name) {
-      // A plane over the road. Its far edge narrows toward the same
-      // vanishing point as the street and the surfaces carrying the billboards.
+    if (resized && name && nameEdge) {
+      // Bend a horizontal edge over the street through the same lens as the buildings.
       const focalLength = Math.max(width * 0.76, height * 0.85);
-      const halfSpan = Math.min(6.2, (width * 0.29 * 24) / focalLength);
+      const halfSpan = Math.min(8, (width * 0.38 * 24) / focalLength);
       const elevation =
-        4.2 + (height * 10) / focalLength + Math.max(0, (650 - width) / 260);
-      const plane = [
+        4.2 + (height * 9.1) / focalLength + Math.max(0, (650 - width) / 260);
+      const points = projectCurve(
         { x: -halfSpan, y: elevation, z: 24 },
         { x: halfSpan, y: elevation, z: 24 },
-        { x: halfSpan, y: elevation, z: 35 },
-        { x: -halfSpan, y: elevation, z: 35 },
-      ];
-      const matrix = quadMatrix(
-        plane.map((point) => cameraProject(point, 0, width, height)),
-        520,
-        100,
+        0,
+        width,
+        height,
       );
-      name.style.setProperty(
-        '--name-projection',
-        `matrix3d(${matrix.join(',')})`,
+      name.setAttribute('viewBox', `0 0 ${width} ${height}`);
+      nameEdge.setAttribute(
+        'd',
+        points
+          .map(
+            ({ x, y }, index) =>
+              `${index === 0 ? 'M' : 'L'}${x.toFixed(2)} ${y.toFixed(2)}`,
+          )
+          .join(' '),
       );
       name.dataset.projected = '';
     }
