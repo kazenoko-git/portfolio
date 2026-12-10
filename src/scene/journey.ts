@@ -61,6 +61,7 @@ export function startJourney() {
     '[data-profile-portrait]',
   )!;
   const controls = root.querySelector<HTMLElement>('.journey-bottom')!;
+  const intro = root.querySelector<HTMLElement>('[data-journey-intro]');
   const portraitGrid = profile.querySelector<HTMLElement>(
     '[data-portrait-grid]',
   )!;
@@ -185,6 +186,7 @@ export function startJourney() {
       profileContent.style.opacity = '1';
       profileContent.style.transform = '';
       profileContent.inert = false;
+      intro?.removeAttribute('inert');
       controls.style.opacity = '1';
       controls.inert = false;
       portrait.style.opacity = '1';
@@ -200,6 +202,7 @@ export function startJourney() {
       -root.getBoundingClientRect().top /
         Math.max(1, root.offsetHeight - innerHeight),
     );
+    intro?.toggleAttribute('inert', progress > 0.075);
     const ascent = interval(progress, 0.17, 0.42);
     const zoom = interval(progress, 0.4, 0.73);
     const phases = portraitPhases(progress);

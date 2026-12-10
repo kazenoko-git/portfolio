@@ -40,6 +40,7 @@ const billboardItems = Array.from(
   data-journey
   aria-label="A city of work, transforming into a line portrait"
 >
+  <div id="city-ascent" class="journey-ascent" tabindex="-1"></div>
   <div class="journey-viewport">
     <div class="journey-fallback">
       <City />
@@ -113,6 +114,11 @@ const billboardItems = Array.from(
         ×
       </button>
     </aside>
+    <div class="journey-intro" data-journey-intro>
+      <p class="journey-name">Ivan Samuel</p>
+      <p>Silicon, software &amp; research</p>
+      <a href="#city-ascent" class="journey-scroll">Scroll to explore <span aria-hidden="true">↓</span></a>
+    </div>
     <div class="journey-bottom">
       <div class="journey-actions">
         <button data-flight-pause aria-pressed="false">
@@ -124,3 +130,65 @@ const billboardItems = Array.from(
     </div>
   </div>
 </section>
+
+<style>
+  .journey-ascent {
+    position: absolute;
+    top: 100%;
+  }
+
+  .is-live .journey-ascent {
+    top: 44svh;
+  }
+
+  .journey-intro {
+    position: absolute;
+    z-index: 2000;
+    inset: auto 0 clamp(5.25rem, 13svh, 9rem);
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin-inline: auto;
+    padding: 1.25rem clamp(1rem, 6vw, 3rem);
+    text-align: center;
+    color: #eef4e6;
+    background: #0b100fee;
+    border: 1px solid #41554a;
+    border-radius: 1rem;
+    transition: opacity 180ms ease;
+  }
+
+  .journey-intro[inert] {
+    opacity: 0;
+  }
+
+  .journey-intro p {
+    margin: 0 0 0.75rem;
+  }
+
+  .journey-intro .journey-name {
+    margin-bottom: 0.25rem;
+    font: 700 clamp(2rem, 5vw, 4rem)/1 var(--display);
+    letter-spacing: -0.045em;
+  }
+
+  .journey-scroll {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    border-radius: 0.4rem;
+    color: #101b15;
+    background: #e6edce;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .journey-scroll:hover {
+    background: #fff6dc;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .journey-intro { transition: none; }
+  }
+</style>
