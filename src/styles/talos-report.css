@@ -780,11 +780,16 @@ body.theme-talos {
   color: #e7e9dc;
 }
 
-.talos2-article :is(.talos-chapter-story, .talos-chapter-architecture) :is(h2, h3) {
+.talos2-article
+  :is(.talos-chapter-story, .talos-chapter-architecture)
+  :is(h2, h3) {
   color: #fff5de;
 }
 
-.talos2-article :is(.talos-chapter-story, .talos-chapter-architecture) .talos-architecture-text a {
+.talos2-article
+  :is(.talos-chapter-story, .talos-chapter-architecture)
+  .talos-architecture-text
+  a {
   color: #ffc191;
 }
 
@@ -880,4 +885,49 @@ body.theme-talos {
   .talos2-article .talos-architecture-text section {
     min-height: 0;
   }
+}
+
+.talos-reading-layout:has(> .talos2-article) {
+  max-width: 1440px;
+}
+
+.talos-layout-shot {
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+
+.talos-layout-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .talos-layout-shot {
+      view-timeline: --talos-layout;
+    }
+
+    .talos-layout-shot img {
+      animation: talos-layout-zoom linear both;
+      animation-timeline: --talos-layout;
+      animation-range: entry 30% cover 65%;
+    }
+
+    .talos-latency-reveal {
+      transform-origin: left;
+      transform-box: fill-box;
+      animation: talos-latency-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 37%;
+    }
+  }
+}
+
+@keyframes talos-layout-zoom {
+  to { transform: scale(1.28); }
+}
+
+@keyframes talos-latency-grow {
+  from { transform: scaleX(0.02); }
 }

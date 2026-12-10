@@ -69,10 +69,15 @@ export function startTalos2Story() {
       if (caption) caption.textContent = captions[index];
     }
 
-    root.style.setProperty('--scene-progress', String((index + progress) / steps.length));
+    root.style.setProperty(
+      '--scene-progress',
+      String((index + progress) / steps.length),
+    );
     if (camera) {
       camera.style.transformOrigin = focusPoints[index];
-      camera.style.scale = reduced.matches ? '1' : String(1 + Math.sin(progress * Math.PI) * 0.24);
+      camera.style.scale = reduced.matches
+        ? '1'
+        : String(1 + Math.sin(progress * Math.PI) * 0.24);
     }
 
     const neuron = Math.min(63, Math.floor(progress * 64));
