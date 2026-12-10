@@ -20,6 +20,8 @@ links:
 ---
 
 import Talos2OriginStory from '../../src/components/Talos2OriginStory.astro';
+import Talos2MarkerScene from '../../src/components/Talos2MarkerScene.astro';
+import Talos2FpgaScene from '../../src/components/Talos2FpgaScene.astro';
 import Talos2MemoryReplay from '../../src/components/Talos2MemoryReplay.astro';
 import Talos2ScrollStory from '../../src/components/Talos2ScrollStory.astro';
 
@@ -121,6 +123,8 @@ The test used the full 64-neuron, eight-slot configuration with the cache disabl
 
 Take two bits, hide them in a stream of events, then ask if they differ. The marker events tell the network where to look. I turned down the chance of each marker surviving and left the other events and the correct answer alone. Same exam, fewer instructions.
 
+<Talos2MarkerScene />
+
 <figure class="talos-figure">
   <div class="chart-heading"><span>TEMPORAL XOR UNDER MARKER LOSS</span><span>30k RTL streams (solid) · 128-stream FPGA replay (dashed)</span></div>
   <svg viewBox="0 0 760 280" role="img" aria-labelledby="t2-xor-title t2-xor-desc">
@@ -193,6 +197,8 @@ The replay covered **704 episodes and 51,392 network steps**. All 64 clean episo
 The 658.5-second replay includes remote communication and diagnostic reads.
 
 **What ran on the board:** the processor logic, clocked at a reported 20 MHz and driven over 250 kHz SPI by an RP2350. All 704 predictions matched software. The replay checked predictions and spike vectors, plus membrane states at the query and final checkpoints. A 2 KiB memory emulator inside the FPGA supplied the SRAM responses.
+
+<Talos2FpgaScene />
 
 **What still needs a bench test:** the fabricated GF180 chip talking to a real QSPI SRAM on its carrier, along with measured clock limits, latency and power.
 

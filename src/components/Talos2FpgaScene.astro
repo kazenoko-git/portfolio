@@ -1,0 +1,164 @@
+---
+const checkpoints = [
+  [1, '000053fb01000000'],
+  [5, '0100d3ff2100000e'],
+  [9, '010003eb00008000'],
+  [17, '410013eb04009000'],
+  [33, '410053ef0020802a'],
+  [49, '410053ef0000802a'],
+  [73, '410053ef0000802a'],
+] as const;
+const pixels = Array.from({ length: 64 }, (_, index) => index);
+const initialWord = BigInt(`0x${checkpoints[0][1]}`);
+---
+
+<div class="talos-scroll-animation" data-fpga-scene>
+  <figure class="talos-figure">
+    <div class="chart-heading">
+      <span>ONE EPISODE, TWO READOUTS</span>
+      <span>
+        Timestep <strong data-spike-step>1</strong> / 73
+      </span>
+    </div>
+    <div class="spike-comparison" aria-hidden="true">
+      {['FabricFox FPGA', 'Software reference'].map((label) => (
+        <div class="spike-panel">
+          <strong>{label}</strong>
+          <div class="spike-bitmap">
+            {pixels.map((index) => (
+              <span
+                data-bit={index}
+                class:list={{
+                  'is-firing': Boolean(
+                    initialWord & (1n << BigInt(63 - index)),
+                  ),
+                }}
+              ></span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <figcaption>
+      Matching 64-bit spike readouts from the first delayed-recall episode,
+      shown in captured bit order. These seven checkpoints are sampled from the
+      recorded 73-step replay.
+    </figcaption>
+    <div class="spike-scrubber" hidden>
+      <label for="talos-fpga-sample">Inspect a checkpoint</label>
+      <input
+        id="talos-fpga-sample"
+        type="range"
+        min="0"
+        max={checkpoints.length - 1}
+        value="0"
+        aria-valuetext="Timestep 1"
+      />
+      <output for="talos-fpga-sample" data-spike-word>
+        000053fb01000000
+      </output>
+    </div>
+    <script
+      type="application/json"
+      data-checkpoints
+      set:html={JSON.stringify(checkpoints)}
+    />
+  </figure>
+</div>
+
+<script>
+  import { scrubTalosScene } from '../scene/talos-scroll-progress';
+
+  for (const scene of document.querySelectorAll<HTMLElement>(
+    '[data-fpga-scene]',
+  )) {
+    const data = scene.querySelector('[data-checkpoints]');
+    const step = scene.querySelector('[data-spike-step]');
+    const word = scene.querySelector('[data-spike-word]');
+    const slider = scene.querySelector<HTMLInputElement>('input[type="range"]');
+    const controls = scene.querySelector<HTMLElement>('.spike-scrubber');
+    const pixels = [...scene.querySelectorAll<HTMLElement>('[data-bit]')];
+    if (!data?.textContent || !step || !word || !slider || !controls) continue;
+    const checkpoints: [number, string][] = JSON.parse(data.textContent);
+
+    function show(index: number) {
+      const [timestep, hex] = checkpoints[index];
+      const bits = BigInt(`0x${hex}`);
+      pixels.forEach((pixel) => {
+        const bit = 63 - Number(pixel.dataset.bit);
+        pixel.classList.toggle(
+          'is-firing',
+          Boolean(bits & (1n << BigInt(bit))),
+        );
+      });
+      step!.textContent = String(timestep);
+      word!.textContent = hex;
+      slider!.value = String(index);
+      slider!.setAttribute('aria-valuetext', `Timestep ${timestep}: ${hex}`);
+    }
+
+    controls.hidden = false;
+    slider.addEventListener('input', () => show(Number(slider.value)));
+    let previousScrollStep = -1;
+    scrubTalosScene(scene, (progress) => {
+      const index = Math.min(
+        checkpoints.length - 1,
+        Math.floor(progress * checkpoints.length),
+      );
+      if (index === previousScrollStep) return;
+      previousScrollStep = index;
+      show(index);
+    });
+  }
+</script>
+
+<style>
+  .spike-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.65rem, 4vw, 3rem);
+    max-width: 470px;
+    margin: 0.8rem auto;
+  }
+  .spike-panel {
+    min-width: 0;
+    color: #244670;
+  }
+  .spike-panel > strong {
+    display: block;
+    margin-bottom: 0.45rem;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+  }
+  .spike-bitmap {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+    padding: 0.5rem;
+    border: 1px solid #a6b9bf;
+    background: #e5edf8;
+  }
+  [data-bit] {
+    aspect-ratio: 1;
+    background: #c5d1dc;
+  }
+  [data-bit].is-firing {
+    background: #355c8a;
+  }
+  .spike-panel:nth-child(2) [data-bit].is-firing {
+    background: #4d7358;
+  }
+  .spike-scrubber:not([hidden]) {
+    display: grid;
+    gap: 0.2rem;
+    font-size: 0.88rem;
+    margin-top: 0.7rem;
+  }
+  input {
+    width: min(100%, 470px);
+    margin: 0;
+    accent-color: #355c8a;
+  }
+  output {
+    font-family: var(--mono);
+  }
+</style>

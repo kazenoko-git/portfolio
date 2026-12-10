@@ -773,3 +773,33 @@ body.theme-talos {
 .talos2-article .talos-data table {
   margin-block: 0.65rem 0.25rem;
 }
+
+.talos2-article .talos-scroll-animation {
+  width: min(100%, 740px);
+  margin: 2rem auto;
+}
+
+.talos2-article .talos-scroll-animation[data-scrub]::after {
+  content: '';
+  display: block;
+  height: 55svh;
+}
+
+.talos2-article .talos-scroll-animation[data-scrub] > figure {
+  position: sticky;
+  top: 90px;
+}
+
+.talos2-article .talos-scroll-animation > figure {
+  margin: 0;
+}
+
+@media (max-height: 560px), (prefers-reduced-motion: reduce), print {
+  .talos2-article .talos-scroll-animation[data-scrub]::after {
+    display: none;
+  }
+
+  .talos2-article .talos-scroll-animation[data-scrub] > figure {
+    position: static;
+  }
+}

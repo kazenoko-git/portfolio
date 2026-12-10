@@ -1,0 +1,175 @@
+---
+const dataEvents = [4, 8, 14, 20, 26, 34, 41, 49, 56, 65, 73, 86, 92, 97];
+// A single illustrative stream. Markers happen to disappear at these stages.
+const markers = [
+  [6, 4],
+  [16, 3],
+  [24, 1],
+  [30, 4],
+  [39, 2],
+  [52, 3],
+  [61, 4],
+  [70, 4],
+  [82, 3],
+  [94, 4],
+];
+const loss = [0, 10, 25, 50, 100];
+const accuracy = ['100.00', '98.33', '95.88', '92.21', '84.88'];
+---
+
+<div class="talos-scroll-animation" data-marker-scene>
+  <figure class="talos-figure marker-scene">
+    <div class="chart-heading">
+      <span>THE SAME STREAM, FEWER CUES</span>
+      <span data-marker-rate>0% marker loss</span>
+    </div>
+    <svg
+      viewBox="0 0 640 160"
+      role="img"
+      aria-labelledby="t2-marker-demo-title t2-marker-demo-desc"
+    >
+      <title id="t2-marker-demo-title">What marker loss removes</title>
+      <desc id="t2-marker-demo-desc">
+        An illustrative row of orange marker pulses disappears as loss rises.
+        The row of blue data events stays fixed.
+      </desc>
+      <path class="marker-rule" d="M116 61H617 M116 120H617" />
+      <text x="16" y="49">
+        Markers
+      </text>
+      <text x="16" y="109">
+        Data
+      </text>
+      {markers.map(([at, disappears]) => (
+        <path
+          data-marker-until={disappears}
+          class="marker-pulse"
+          d={`M${116 + at * 5} 61v-28`}
+        />
+      ))}
+      {dataEvents.map((at) => (
+        <path class="data-pulse" d={`M${116 + at * 5} 120v-23`} />
+      ))}
+      <text x="618" y="147" text-anchor="end">
+        Time →
+      </text>
+    </svg>
+    <figcaption>
+      The pulses are illustrative. At this loss rate, the RTL classified
+      <strong data-marker-accuracy>100.00%</strong> of 30,000 streams correctly.
+      The chart below shows all five measured rates.
+    </figcaption>
+    <div class="marker-rates" aria-label="Select a marker-loss rate">
+      {loss.map((value, index) => (
+        <button
+          type="button"
+          data-marker-option={index}
+          data-loss={value}
+          data-accuracy={accuracy[index]}
+          aria-pressed={index === 0}
+          hidden
+        >
+          {value}%
+        </button>
+      ))}
+    </div>
+  </figure>
+</div>
+
+<script>
+  import { scrubTalosScene } from '../scene/talos-scroll-progress';
+
+  for (const scene of document.querySelectorAll<HTMLElement>(
+    '[data-marker-scene]',
+  )) {
+    const options = [
+      ...scene.querySelectorAll<HTMLButtonElement>('[data-marker-option]'),
+    ];
+    const pulses = scene.querySelectorAll<SVGPathElement>(
+      '[data-marker-until]',
+    );
+    const rate = scene.querySelector('[data-marker-rate]');
+    const accuracy = scene.querySelector('[data-marker-accuracy]');
+    let previousScrollStep = -1;
+    function show(index: number) {
+      const option = options[index];
+      if (rate) rate.textContent = `${option.dataset.loss}% marker loss`;
+      if (accuracy) accuracy.textContent = `${option.dataset.accuracy}%`;
+      for (const pulse of pulses) {
+        pulse.classList.toggle(
+          'is-removed',
+          Number(pulse.dataset.markerUntil) <= index,
+        );
+      }
+      options.forEach((button, i) =>
+        button.setAttribute('aria-pressed', String(i === index)),
+      );
+    }
+
+    options.forEach((button, index) => {
+      button.hidden = false;
+      button.addEventListener('click', () => show(index));
+    });
+    scrubTalosScene(scene, (progress) => {
+      const index = Math.min(
+        options.length - 1,
+        Math.floor(progress * options.length),
+      );
+      if (index === previousScrollStep) return;
+      previousScrollStep = index;
+      show(index);
+    });
+  }
+</script>
+
+<style>
+  svg text {
+    font-size: 20px;
+    fill: #2b384f;
+  }
+  .marker-rule {
+    fill: none;
+    stroke: #b6b3aa;
+    stroke-width: 1.5;
+  }
+  .marker-pulse,
+  .data-pulse {
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .marker-pulse {
+    stroke: #a94f32;
+    transition: opacity 160ms ease;
+  }
+  .marker-pulse.is-removed {
+    opacity: 0;
+  }
+  .data-pulse {
+    stroke: #355c8a;
+  }
+  .marker-rates {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+  }
+  button {
+    padding: 0.35rem 0.65rem;
+    min-height: 36px;
+    border: 1px solid #7d9ec4;
+    border-radius: 0.3rem;
+    background: #dceaf9;
+    color: #244670;
+    cursor: pointer;
+    font: inherit;
+  }
+  button[aria-pressed='true'] {
+    background: #244670;
+    color: white;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marker-pulse {
+      transition: none;
+    }
+  }
+</style>
