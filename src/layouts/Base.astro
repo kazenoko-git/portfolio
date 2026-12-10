@@ -14,6 +14,8 @@ interface Props {
   structuredData?: Record<string, unknown>;
   article?: boolean;
   theme?: 'talos';
+  socialImage?: string;
+  socialImageAlt?: string;
 }
 const {
   title,
@@ -23,11 +25,14 @@ const {
   structuredData,
   article = false,
   theme,
+  socialImage = '/images/share.png',
+  socialImageAlt,
 } = Astro.props;
 const pageTitle = title
   ? `${title} — kazenoko`
   : 'Ivan Samuel (kazenoko) — Silicon, Software & Research';
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const previewImage = new URL(socialImage, Astro.site);
 const personId = new URL('/#person', Astro.site).href;
 const linkedData = {
   '@context': 'https://schema.org',
@@ -72,10 +77,10 @@ const linkedData = {
       set:html={JSON.stringify(linkedData).replaceAll('<', '\\u003c')}
     />
     <meta property="og:url" content={canonical} />
-    <meta
-      property="og:image"
-      content={new URL('/images/share.png', Astro.site)}
-    />
+    <meta property="og:image" content={previewImage} />
+    {socialImageAlt && <meta property="og:image:alt" content={socialImageAlt} />}
+    <meta name="twitter:image" content={previewImage} />
+    {socialImageAlt && <meta name="twitter:image:alt" content={socialImageAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link

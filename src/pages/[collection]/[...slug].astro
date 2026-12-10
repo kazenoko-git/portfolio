@@ -83,6 +83,8 @@ const structuredData = {
   structuredData={structuredData}
   article
   theme={talosReport ? 'talos' : undefined}
+  socialImage={talos2Report ? entryVisual(entry).src : undefined}
+  socialImageAlt={talos2Report ? entryVisual(entry).alt : undefined}
 >
   <div class="wrap article-top">
     <a href={`/${entry.collection}`} class="mono back-link">
