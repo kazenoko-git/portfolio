@@ -249,15 +249,15 @@ body.theme-talos {
   margin-top: 0;
 }
 
-/* Talos 2A opening */
+/* Talos 2 dedicated hero palette (blueprint sky + deep navy ink) */
 .talos-opening.talos2-opening {
-  background: #11191f;
-  border-color: #fff5de;
-  box-shadow: none;
+  background: #cfe0f5;
+  border-color: #1f2433;
+  box-shadow: 5px 6px 0 #1f2433;
 }
 
 .talos2-opening .talos-header h1 {
-  color: #fff5de;
+  color: #1f2433;
   font-size: clamp(32px, 4.4vw, 62px);
   line-height: 1.03;
 }
@@ -265,19 +265,19 @@ body.theme-talos {
 .talos2-opening .talos-header .eyebrow,
 .talos2-opening .talos-header > p,
 .talos2-opening .article-meta {
-  color: #d7e3df;
+  color: #2b384f;
 }
 
 .talos2-opening .article-meta {
-  border-top-color: #526571;
+  border-top-color: #7b96b8;
 }
 
 .talos2-opening .project-image-frame {
-  background: #11191f;
+  background: #cfe0f5;
 }
 
 .talos2-opening figcaption {
-  color: #d7e3df;
+  color: #2b384f;
 }
 
 /* Talos 2 consistent alignment & full-width tables */
@@ -772,182 +772,4 @@ body.theme-talos {
 
 .talos2-article .talos-data table {
   margin-block: 0.65rem 0.25rem;
-}
-
-/* The Talos 2A introduction and signal path play against a pinned stage. */
-.talos2-article :is(.talos-chapter-story, .talos-chapter-architecture) {
-  background: #11191f;
-  color: #e7e9dc;
-}
-
-.talos2-article
-  :is(.talos-chapter-story, .talos-chapter-architecture)
-  :is(h2, h3) {
-  color: #fff5de;
-}
-
-.talos2-article
-  :is(.talos-chapter-story, .talos-chapter-architecture)
-  .talos-architecture-text
-  a {
-  color: #ffc191;
-}
-
-.talos2-article .talos-architecture {
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 5vw, 5rem);
-}
-
-.talos2-article .talos-architecture .talos-architecture-diagram {
-  top: clamp(76px, 12svh, 124px);
-  overflow: hidden;
-  padding: 0;
-  background: radial-gradient(ellipse at center, #304451, #17242e 68%);
-  border: 1px solid #526571;
-  border-radius: 0.45rem;
-  box-shadow: none;
-}
-
-.talos2-article .talos-architecture-diagram text {
-  paint-order: stroke;
-}
-
-.talos2-article .talos-architecture-diagram figcaption {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  padding: 1rem 1.25rem 1.15rem;
-  background: #17242e;
-  color: #fff5de;
-  border-color: #526571;
-}
-
-.talos2-article .talos-architecture-diagram figcaption::after {
-  position: absolute;
-  inset: auto 0 0;
-  height: 3px;
-  content: '';
-  transform: scaleX(var(--scene-progress, 0));
-  transform-origin: left;
-  background: #ffb181;
-}
-
-.talos2-article .talos-architecture-diagram .diagram-telemetry {
-  color: #f4b992;
-}
-
-.talos2-article [data-origin-panel] {
-  transform: scale(var(--scene-scale, 1));
-  transform-origin: center;
-  transform-box: view-box;
-}
-
-.talos2-article .talos-architecture-text section {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 63svh;
-  padding-block: 2rem;
-  border-color: #526571;
-}
-
-.talos2-article .talos-architecture-text :is(p, li, strong, em) {
-  color: #e7e9dc;
-}
-
-.talos2-article .talos-architecture-text section > p {
-  margin-bottom: 0.85em;
-}
-
-.talos2-article .talos-chapter-story > .talos-figure {
-  color: #283442;
-}
-
-@media (max-width: 700px) {
-  .talos2-article .talos-architecture {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .talos2-article .talos-architecture .talos-architecture-diagram {
-    top: 64px;
-  }
-
-  .talos2-article .talos-architecture-diagram .architecture-desktop {
-    display: block;
-    height: auto;
-    max-height: 23svh;
-  }
-
-  .talos2-article .talos-architecture-diagram .architecture-mobile {
-    display: none;
-  }
-
-  .talos2-article .talos-architecture-diagram figcaption {
-    padding: 0.5rem 0.75rem 0.65rem;
-  }
-
-  .talos2-article .talos-architecture-text section {
-    min-height: 48svh;
-  }
-}
-
-@media (prefers-reduced-motion: reduce), print {
-  .talos2-article .talos-architecture .talos-architecture-diagram {
-    position: static;
-  }
-
-  .talos2-article .talos-architecture-text section {
-    min-height: 0;
-  }
-}
-
-.talos-reading-layout:has(> .talos2-article) {
-  max-width: 1440px;
-}
-
-.talos-layout-shot {
-  overflow: hidden;
-  border-radius: 0.25rem;
-}
-
-.talos-layout-shot img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .talos-layout-shot {
-      view-timeline: --talos-layout;
-    }
-
-    .talos-layout-shot img {
-      animation: talos-layout-zoom linear both;
-      --talos-shot-timeline: --talos-layout;
-      animation-timeline: var(--talos-shot-timeline);
-      animation-range: entry 30% cover 65%;
-    }
-
-    .talos-latency-reveal {
-      transform-origin: left;
-      transform-box: fill-box;
-      animation: talos-latency-grow linear both;
-      --talos-shot-timeline: view();
-      animation-timeline: var(--talos-shot-timeline);
-      animation-range: entry 10% cover 37%;
-    }
-  }
-}
-
-@keyframes talos-layout-zoom {
-  to {
-    transform: scale(1.28);
-  }
-}
-
-@keyframes talos-latency-grow {
-  from {
-    transform: scaleX(0.02);
-  }
 }

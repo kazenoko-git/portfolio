@@ -44,33 +44,12 @@ export function startTalos2Origin() {
     if (index !== active) {
       active = index;
       root.dataset.stage = String(index);
+      panels.forEach((panel) => {
+        const show = Number(panel.dataset.originPanel) === index;
+        panel.style.display = show ? '' : 'none';
+      });
       if (caption) caption.textContent = originCaptions[index];
     }
-
-    root.style.setProperty(
-      '--scene-progress',
-      String((index + progress) / steps.length),
-    );
-    const blend =
-      reduced.matches || index === steps.length - 1
-        ? 0
-        : Math.max(0, (progress - 0.8) / 0.2);
-    panels.forEach((panel) => {
-      const scene = Number(panel.dataset.originPanel);
-      const visible = scene === index || (scene === index + 1 && blend > 0);
-      panel.style.display = visible ? '' : 'none';
-      panel.style.opacity = String(scene === index ? 1 - blend : blend);
-      panel.style.setProperty(
-        '--scene-scale',
-        String(
-          reduced.matches
-            ? 1
-            : scene === index
-              ? 1 + progress * 0.13
-              : 0.94 + blend * 0.06,
-        ),
-      );
-    });
 
     // Stage 1: stamp slams in as you scroll into the confession
     if (stamp) {
@@ -80,9 +59,7 @@ export function startTalos2Origin() {
 
     // Stage 2: light up the 4 quadrants of the 2x2 tile sequentially
     if (index === 2) {
-      const lit = reduced.matches
-        ? 4
-        : Math.min(4, Math.floor(progress * 4.5) + 1);
+      const lit = reduced.matches ? 4 : Math.min(4, Math.floor(progress * 4.5) + 1);
       quads.forEach((q, i) => q.classList.toggle('is-active', i < lit));
     }
 
@@ -100,8 +77,7 @@ export function startTalos2Origin() {
 
     if (telemetry) {
       if (index === 0) {
-        telemetry.textContent =
-          'Act 1/4 · Talos 1 · 16 fixed neurons · 1×1 tile';
+        telemetry.textContent = 'Act 1/4 · Talos 1 · 16 fixed neurons · 1×1 tile';
       } else if (index === 1) {
         telemetry.textContent =
           'Act 2/4 · Accidental dense NPU detour · ~1 week lost';

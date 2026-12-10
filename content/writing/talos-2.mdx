@@ -270,9 +270,7 @@ The layout measures **711.2 × 325.36 micrometres**.
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>Talos 2A · 5 V GDS LAYOUT (GF180MCU D)</span><span>711.2 × 325.36 µm · 50.62% core utilisation</span></div>
-  <div class="talos-layout-shot">
   <img src="/images/talos-2/gds-5v.png" width="7112" height="3254" alt="2D GDS physical layout render of the 5 V Talos 2A ASIC on a 2x2 GF180MCU D tile measuring 711.2 by 325.36 micrometres" loading="lazy" />
-  </div>
   <figcaption>The 5 V physical layout from the 28 November 2026 fabrication CI run (commit <code>d59356e</code>). All 64 neurons, the pipelined LIF engine, SPI peripheral, and QSPI controller packed into 113,235 µm² of standard cells — <a href="https://kazenoko-git.github.io/Talos/">explore it interactively here</a>.</figcaption>
 </figure>
 
@@ -317,7 +315,7 @@ Then I ran the numbers.
     <text class="t2-svg-dark" x="214" y="43">1.0 µs (16 cycles)</text>
 
     <text class="chart-label" x="20" y="104">Talos 2A (64 neurons)</text>
-    <rect x="200" y="86" width="520" height="28" rx="6" class="t2-bar-bad talos-latency-reveal" />
+    <rect x="200" y="86" width="520" height="28" rx="6" class="t2-bar-bad" />
     <text x="460" y="104" text-anchor="middle" class="t2-svg-title">582.4 µs (23,296 cycles) · 582× slower</text>
     <text class="t2-svg-note" x="200" y="138">Talos 1’s bar is enlarged to stay visible.</text>
   </svg>
