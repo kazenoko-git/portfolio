@@ -12,7 +12,8 @@ const pixels = Array.from({ length: 64 }, (_, index) => index);
 const initialWord = BigInt(`0x${checkpoints[0][1]}`);
 ---
 
-<div class="talos-scroll-animation" data-fpga-scene>
+<details class="talos-data fpga-details" data-fpga-scene>
+  <summary>Inspect a recorded FPGA replay</summary>
   <figure class="talos-figure">
     <div class="chart-heading">
       <span>ONE EPISODE, TWO READOUTS</span>
@@ -64,11 +65,9 @@ const initialWord = BigInt(`0x${checkpoints[0][1]}`);
       set:html={JSON.stringify(checkpoints)}
     />
   </figure>
-</div>
+</details>
 
 <script>
-  import { scrubTalosScene } from '../scene/talos-scroll-progress';
-
   for (const scene of document.querySelectorAll<HTMLElement>(
     '[data-fpga-scene]',
   )) {
@@ -99,20 +98,14 @@ const initialWord = BigInt(`0x${checkpoints[0][1]}`);
 
     controls.hidden = false;
     slider.addEventListener('input', () => show(Number(slider.value)));
-    let previousScrollStep = -1;
-    scrubTalosScene(scene, (progress) => {
-      const index = Math.min(
-        checkpoints.length - 1,
-        Math.floor(progress * checkpoints.length),
-      );
-      if (index === previousScrollStep) return;
-      previousScrollStep = index;
-      show(index);
-    });
   }
 </script>
 
 <style>
+  .fpga-details > figure {
+    margin: 0.75rem 0 0;
+  }
+
   .spike-comparison {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
