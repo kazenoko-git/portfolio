@@ -20,6 +20,7 @@ links:
 ---
 
 import Talos2OriginStory from '../../src/components/Talos2OriginStory.astro';
+import Talos2MemoryReplay from '../../src/components/Talos2MemoryReplay.astro';
 import Talos2ScrollStory from '../../src/components/Talos2ScrollStory.astro';
 
 <div class="talos-lede">
@@ -263,7 +264,7 @@ I reused the frozen graph across tasks without tuning it for activity recognitio
 
 The Talos 2A design targets a 2×2 GF180MCU D tile.
 
-On **28 November 2026**, the original 5 V fabrication CI workflows passed for source commit `d59356e9a46ed63310483f0b66a944d2636ed94e`.
+On **28 November 2026**, the original 5 V fabrication CI workflows passed for source commit `d59356e`.
 
 The layout measures **711.2 × 325.36 micrometres**.
 
@@ -342,22 +343,7 @@ The comparison uses RTL cycle counts at each design’s target clock and exclude
 
 I blamed the calculator first. But Talos 1 keeps its state on-chip and has a fixed wiring pattern. Talos 2A fetches the wiring, parameters and membrane values over QSPI every step, then sends the new membrane values back.
 
-<figure class="talos-figure">
-  <div class="chart-heading"><span>EXTERNAL SRAM TRAFFIC PER STEP</span><span>1,280 bytes payload (excluding QSPI protocol overhead)</span></div>
-  <svg viewBox="0 0 760 132" role="img" aria-labelledby="t2-bw-title t2-bw-desc">
-    <title id="t2-bw-title">Per-step external SRAM payload traffic breakdown</title>
-    <desc id="t2-bw-desc">Segmented bar showing 512 bytes graph reads (40%), 512 bytes parameter reads (40%), 128 bytes membrane reads (10%), and 128 bytes membrane writes (10%) per network step.</desc>
-    <rect x="20" y="24" width="282" height="48" rx="6" class="t2-bar-violet" />
-    <rect x="308" y="24" width="282" height="48" rx="6" class="t2-bar-good" />
-    <rect x="596" y="24" width="70" height="48" rx="6" class="t2-bar-mid" />
-    <rect x="672" y="24" width="70" height="48" rx="6" class="t2-bar-bad" />
-    <text x="161" y="52" text-anchor="middle" class="t2-svg-title">512 B graph read</text>
-    <text x="449" y="52" text-anchor="middle" class="t2-svg-title">512 B param read</text>
-    <text x="631" y="52" text-anchor="middle" class="t2-svg-dark">128 B R</text>
-    <text x="707" y="52" text-anchor="middle" class="t2-svg-title">128 B W</text>
-    <text class="t2-svg-note" x="20" y="104">Every single timestep drags 1,280+ bytes across a 4-wire serial bus before the math can finish.</text>
-  </svg>
-</figure>
+<Talos2MemoryReplay />
 
 There it is. The von Neumann bottleneck. I built a brain-inspired chip and spent most of a step moving bytes.
 
