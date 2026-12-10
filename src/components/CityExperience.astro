@@ -117,7 +117,9 @@ const billboardItems = Array.from(
     <div class="journey-intro" data-journey-intro>
       <p class="journey-name">Ivan Samuel</p>
       <p>Silicon, software &amp; research</p>
-      <a href="#city-ascent" class="journey-scroll">Scroll to explore <span aria-hidden="true">↓</span></a>
+      <a href="#city-ascent" class="journey-scroll">
+        Scroll to explore <span aria-hidden="true">↓</span>
+      </a>
     </div>
     <div class="journey-bottom">
       <div class="journey-actions">
@@ -138,7 +140,7 @@ const billboardItems = Array.from(
   }
 
   .is-live .journey-ascent {
-    top: 44svh;
+    top: 66svh;
   }
 
   .journey-intro {
@@ -189,6 +191,8 @@ const billboardItems = Array.from(
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .journey-intro { transition: none; }
+    .journey-intro {
+      transition: none;
+    }
   }
 </style>

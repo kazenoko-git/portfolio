@@ -516,7 +516,7 @@ export function startJourney() {
       });
     });
   // Account for the pinned height before resolving direct links to ordinary content.
-  if (location.hash === '#profile' || location.hash === '#city-contents') {
+  if (['#profile', '#city-contents', '#city-ascent'].includes(location.hash)) {
     requestAnimationFrame(() => skipToContent(location.hash.slice(1)));
   }
 }
