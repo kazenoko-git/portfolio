@@ -29,6 +29,8 @@ export function startTalos2Story() {
   const noCache = root.querySelector<SVGGElement>('[data-no-cache]');
   const caption = root.querySelector<HTMLElement>('[data-diagram-caption]');
   const telemetry = root.querySelector<HTMLElement>('[data-diagram-telemetry]');
+  const camera = root.querySelector<SVGSVGElement>('.architecture-desktop');
+  const focusPoints = ['25% 15%', '58% 40%', '84% 45%', '52% 60%', '72% 85%'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
   let frame = 0;
@@ -65,6 +67,12 @@ export function startTalos2Story() {
       qspiBus?.classList.toggle('is-active', index === 2 || index === 3);
       noCache?.classList.toggle('is-active', index === 2);
       if (caption) caption.textContent = captions[index];
+    }
+
+    root.style.setProperty('--scene-progress', String((index + progress) / steps.length));
+    if (camera) {
+      camera.style.transformOrigin = focusPoints[index];
+      camera.style.scale = reduced.matches ? '1' : String(1 + Math.sin(progress * Math.PI) * 0.24);
     }
 
     const neuron = Math.min(63, Math.floor(progress * 64));

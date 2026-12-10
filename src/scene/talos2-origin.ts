@@ -44,12 +44,22 @@ export function startTalos2Origin() {
     if (index !== active) {
       active = index;
       root.dataset.stage = String(index);
-      panels.forEach((panel) => {
-        const show = Number(panel.dataset.originPanel) === index;
-        panel.style.display = show ? '' : 'none';
-      });
       if (caption) caption.textContent = originCaptions[index];
     }
+
+    root.style.setProperty('--scene-progress', String((index + progress) / steps.length));
+    const blend = reduced.matches || index === steps.length - 1
+      ? 0
+      : Math.max(0, (progress - 0.8) / 0.2);
+    panels.forEach((panel) => {
+      const scene = Number(panel.dataset.originPanel);
+      const visible = scene === index || (scene === index + 1 && blend > 0);
+      panel.style.display = visible ? '' : 'none';
+      panel.style.opacity = String(scene === index ? 1 - blend : blend);
+      panel.style.setProperty('--scene-scale', String(
+        reduced.matches ? 1 : scene === index ? 1 + progress * 0.13 : 0.94 + blend * 0.06,
+      ));
+    });
 
     // Stage 1: stamp slams in as you scroll into the confession
     if (stamp) {

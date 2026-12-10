@@ -170,26 +170,51 @@ const denseGrid = Array.from({ length: 16 }, (_, i) => ({
       <span class="diagram-telemetry" data-origin-telemetry>
         Act 1/4 · Talos 1 · 16 fixed neurons · 1×1 tile
       </span>
-      <span class="diagram-note">
-        Design story · scroll follows the detour
-      </span>
+
     </figcaption>
   </figure>
 
   <div class="talos-architecture-text">
     <section data-origin-step="0">
+      <p>
+        I had months to learn from the AI pandemic. Apparently, I made the same
+        choice as the rest of them and arrived at the conclusion:
+      </p>
+      <p>It did not.</p>
+      <p>But maybe 128 neurons could solve all my problems!</p>
+      <p>(Editor's note: No.)</p>
+      <p>
+        Talos 2A was built as part of <strong>ASIC by Hack Club</strong>, an
+        initiative that gave me the opportunity to explore chip design and
+        potentially turn my questionable Verilog decisions into actual silicon.
+      </p>
+      <p>
+        Apparently, giving me access to silicon fabrication was a questionable
+        decision in itself.
+      </p>
+
       <h2 id="previously-on-my-questionable-engineering-decisions">
-        Previously, on Talos
+        Previously, on my questionable engineering decisions
       </h2>
       <p>
         In <a href="/writing/neuromorphic-npu/">Talos 1</a>, I made sixteen
         numbers influence each other, occasionally scream in binary and take
-        turns using a calculator. Their connections were fixed in hardware. If I
-        wanted to change who talked to whom, I couldn't just ask the chip nicely.
+        turns using a calculator.
+      </p>
+      <p>It was quite interesting!</p>
+      <p>
+        Unfortunately, those sixteen neurons had a predetermined connection
+        pattern. If I wanted to change who talked to whom, I couldn't just ask
+        the chip nicely.
+      </p>
+      <p>So I made another one. Meet <strong>Talos 2A</strong>.</p>
+      <p>
+        It has four times as many neurons, programmable connections, external
+        memory and considerably more things that can go wrong.
       </p>
       <p>
-        So I made another one for <strong>ASIC by Hack Club</strong>. Meet
-        <strong>Talos 2A</strong>.
+        Apparently, the architecture went wrong too, cause in my blind desire to
+        perfect this neuromorphic NPU...
       </p>
     </section>
 
@@ -197,27 +222,52 @@ const denseGrid = Array.from({ length: 16 }, (_, i) => ({
       <h2 id="i-accidentally-started-designing-a-regular-npu">
         I accidentally started designing a regular NPU...
       </h2>
+      <p>How much time did I lose? A little less than a week.</p>
       <p>
-        I spent almost a week on a conventional neural accelerator. I was about
-        to write the tests when I looked at what I'd built.
+        Doesn't matter — the entire point of Talos was to explore{' '}
+        <em>neuromorphic</em> computing. I have no clue how that deviated into
+        designing a conventional neural network accelerator.
+      </p>
+      <p>
+        Obviously, I only noticed while I was almost done with implementation
+        and about to start writing tests. The thought came into my mind:
       </p>
       <p>“Wait... this... resembles nothing of Talos 1.”</p>
-      <p>Back to spiking neurons.</p>
+      <p>Which is probably the worst possible conclusion any sequel should have.</p>
+      <p>
+        After a day of reconsideration, I decided that perhaps the sequel{' '}
+        <em>should</em> be a neuromorphic processor too. Revolutionary thought,
+        I know.
+      </p>
+      <p>
+        The dense architecture was superseded. Some of its experimental
+        components still exist in the repository? Actually, they don't anymore.
+        At least locally. At the time of writing, the cleanup hasn't been
+        committed or published yet, so GitHub still contains evidence of my
+        crimes. 💀
+      </p>
     </section>
 
     <section data-origin-step="2">
       <h3 id="quadrupled-area">Four times the silicon, zero restraint</h3>
       <p>
-        Going from a 1×1 tile to a 2×2 gave me four times the area. So I went
-        from sixteen neurons to sixty-four. Surely scaling up was the answer.
+        Regardless, I went back into the same rabbit hole of trying to perfect
+        this architecture, considering I'm being given double the area I had.
+      </p>
+      <p>Actually no — <strong>QUADRUPLED</strong>.</p>
+      <p>Math went wrong there. I probably should not have taken math at all.</p>
+      <p>
+        In the end, I arrived at the conclusion:{' '}
+        <strong>SCALING UP WAS THE ONLY SOLUTION AND NOTHING MORE.</strong>
       </p>
       <p><em>(Foreshadowing.)</em></p>
     </section>
 
     <section data-origin-step="3">
       <h2 id="so-i-scaled-up-and-i-scaled-up-smartly">
-        So I scaled up. <em>This time with programmable connections.</em>
+        So I scaled up. <em>And I scaled up smartly.</em>
       </h2>
+      <p>Or so I thought.</p>
       <p>
         We now had <strong>64 persistent LIF neurons</strong>, each with eight
         programmable incoming connection slots, giving us{' '}

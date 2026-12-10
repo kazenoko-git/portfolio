@@ -773,3 +773,111 @@ body.theme-talos {
 .talos2-article .talos-data table {
   margin-block: 0.65rem 0.25rem;
 }
+
+/* The Talos 2A introduction and signal path play against a pinned stage. */
+.talos2-article :is(.talos-chapter-story, .talos-chapter-architecture) {
+  background: #11191f;
+  color: #e7e9dc;
+}
+
+.talos2-article :is(.talos-chapter-story, .talos-chapter-architecture) :is(h2, h3) {
+  color: #fff5de;
+}
+
+.talos2-article :is(.talos-chapter-story, .talos-chapter-architecture) .talos-architecture-text a {
+  color: #ffc191;
+}
+
+.talos2-article .talos-architecture {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.talos2-article .talos-architecture .talos-architecture-diagram {
+  top: clamp(76px, 12svh, 124px);
+  overflow: hidden;
+  padding: 0;
+  background: radial-gradient(ellipse at center, #304451, #17242e 68%);
+  border: 1px solid #526571;
+  border-radius: 0.45rem;
+  box-shadow: none;
+}
+
+.talos2-article .talos-architecture-diagram text {
+  paint-order: stroke;
+}
+
+.talos2-article .talos-architecture-diagram figcaption {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 1rem 1.25rem 1.15rem;
+  background: #17242e;
+  color: #fff5de;
+  border-color: #526571;
+}
+
+.talos2-article .talos-architecture-diagram figcaption::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  content: '';
+  transform: scaleX(var(--scene-progress, 0));
+  transform-origin: left;
+  background: #ffb181;
+}
+
+.talos2-article .talos-architecture-diagram .diagram-telemetry {
+  color: #f4b992;
+}
+
+.talos2-article [data-origin-panel] {
+  transform: scale(var(--scene-scale, 1));
+  transform-origin: center;
+  transform-box: view-box;
+}
+
+.talos2-article .talos-architecture-text section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 63svh;
+  padding-block: 2rem;
+  border-color: #526571;
+}
+
+.talos2-article .talos-architecture-text section > p {
+  margin-bottom: 0.85em;
+}
+
+.talos2-article .talos-chapter-story > .talos-figure {
+  color: #283442;
+}
+
+@media (max-width: 700px) {
+  .talos2-article .talos-architecture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .talos2-article .talos-architecture .talos-architecture-diagram {
+    top: 64px;
+  }
+
+  .talos2-article .talos-architecture-diagram figcaption {
+    padding: 0.5rem 0.75rem 0.65rem;
+  }
+
+  .talos2-article .talos-architecture-text section {
+    min-height: 48svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .talos2-article .talos-architecture .talos-architecture-diagram {
+    position: static;
+  }
+
+  .talos2-article .talos-architecture-text section {
+    min-height: 0;
+  }
+}
