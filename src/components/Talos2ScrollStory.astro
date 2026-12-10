@@ -14,11 +14,11 @@ const neurons = Array.from({ length: 64 }, (_, i) => ({
       aria-labelledby="t2-arch-title t2-arch-desc"
     >
       <title id="t2-arch-title">
-        Talos 2 signal path: SPI host input, 64-bit frozen spikes, external QSPI
+        Talos 2A signal path: SPI host input, 64-bit frozen spikes, external QSPI
         SRAM, 64 neurons sharing one pipelined LIF engine, and host readout
       </title>
       <desc id="t2-arch-desc">
-        The host sends a 16-bit input frame over SPI Mode 0. Talos 2 holds a
+        The host sends a 16-bit input frame over SPI Mode 0. Talos 2A holds a
         frozen 64-bit spike snapshot from the previous step, fetches graph,
         parameters, and membrane states over 4-wire QSPI from external SRAM with
         no cache, updates all 64 neurons sequentially through one pipelined LIF
@@ -76,7 +76,7 @@ const neurons = Array.from({ length: 64 }, (_, i) => ({
         <path d="M158 152 L326 299 M326 152 L158 299 M158 225 L326 225" />
       </g>
 
-      <!-- Main Talos 2 Chip -->
+      <!-- Main Talos 2A Chip -->
       <rect
         class="architecture-chip"
         x="126"
@@ -86,7 +86,7 @@ const neurons = Array.from({ length: 64 }, (_, i) => ({
         rx="18"
       />
       <text class="diagram-small" x="242" y="114">
-        TALOS 2 · 64 NEURONS (8×8)
+        TALOS 2A · 64 NEURONS (8×8)
       </text>
 
       <!-- Cheeky No-Cache Badge -->
@@ -169,7 +169,7 @@ const neurons = Array.from({ length: 64 }, (_, i) => ({
       class="architecture-mobile"
       viewBox="0 0 360 215"
       role="img"
-      aria-label="Talos 2 signal path: SPI Mode 0 input, 64-bit frozen spikes, external QSPI SRAM, 64 neurons with one pipelined LIF unit, and host readout"
+      aria-label="Talos 2A signal path: SPI Mode 0 input, 64-bit frozen spikes, external QSPI SRAM, 64 neurons with one pipelined LIF unit, and host readout"
     >
       <g class="architecture-block" data-block="0">
         <rect x="4" y="8" width="76" height="46" rx="8" />

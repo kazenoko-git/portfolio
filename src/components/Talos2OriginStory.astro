@@ -18,7 +18,7 @@ const denseGrid = Array.from({ length: 16 }, (_, i) => ({
       aria-labelledby="t2-origin-title t2-origin-desc"
     >
       <title id="t2-origin-title">
-        Talos 2 origin story: from Talos 1 fixed neurons, through an abandoned
+        Talos 2A origin story: from Talos 1 fixed neurons, through an abandoned
         dense NPU detour, to 64 programmable ternary neurons on a 2×2 tile
       </title>
       <desc id="t2-origin-desc">
@@ -139,7 +139,7 @@ const denseGrid = Array.from({ length: 16 }, (_, i) => ({
       class="architecture-mobile"
       viewBox="0 0 360 150"
       role="img"
-      aria-label="Talos 2 origin story stages"
+      aria-label="Talos 2A origin story stages"
     >
       <g data-origin-panel="0">
         <rect x="16" y="16" width="328" height="118" rx="12" fill="#ecd18c" stroke="#1f2433" stroke-width="2" />
@@ -178,45 +178,18 @@ const denseGrid = Array.from({ length: 16 }, (_, i) => ({
 
   <div class="talos-architecture-text">
     <section data-origin-step="0">
-      <p>
-        I had months to learn from the AI pandemic. Apparently, I made the same
-        choice as the rest of them and arrived at the conclusion:
-      </p>
-      <p>It did not.</p>
-      <p>But maybe 128 neurons could solve all my problems!</p>
-      <p>(Editor's note: No.)</p>
-      <p>
-        Talos 2 was built as part of <strong>ASIC by Hack Club</strong>, an
-        initiative that gave me the opportunity to explore chip design and
-        potentially turn my questionable Verilog decisions into actual silicon.
-      </p>
-      <p>
-        Apparently, giving me access to silicon fabrication was a questionable
-        decision in itself.
-      </p>
-
       <h2 id="previously-on-my-questionable-engineering-decisions">
-        Previously, on my questionable engineering decisions
+        Previously, on Talos
       </h2>
       <p>
         In <a href="/writing/neuromorphic-npu/">Talos 1</a>, I made sixteen
         numbers influence each other, occasionally scream in binary and take
-        turns using a calculator.
-      </p>
-      <p>It was quite interesting!</p>
-      <p>
-        Unfortunately, those sixteen neurons had a predetermined connection
-        pattern. If I wanted to change who talked to whom, I couldn't just ask
-        the chip nicely.
-      </p>
-      <p>So I made another one. Meet <strong>Talos 2</strong>.</p>
-      <p>
-        It has four times as many neurons, programmable connections, external
-        memory and considerably more things that can go wrong.
+        turns using a calculator. Their connections were fixed in hardware. If I
+        wanted to change who talked to whom, I couldn't just ask the chip nicely.
       </p>
       <p>
-        Apparently, the architecture went wrong too, cause in my blind desire to
-        perfect this neuromorphic NPU...
+        So I made another one for <strong>ASIC by Hack Club</strong>. Meet
+        <strong>Talos 2A</strong>.
       </p>
     </section>
 
@@ -224,52 +197,27 @@ const denseGrid = Array.from({ length: 16 }, (_, i) => ({
       <h2 id="i-accidentally-started-designing-a-regular-npu">
         I accidentally started designing a regular NPU...
       </h2>
-      <p>How much time did I lose? A little less than a week.</p>
       <p>
-        Doesn't matter — the entire point of Talos was to explore{' '}
-        <em>neuromorphic</em> computing. I have no clue how that deviated into
-        designing a conventional neural network accelerator.
-      </p>
-      <p>
-        Obviously, I only noticed while I was almost done with implementation
-        and about to start writing tests. The thought came into my mind:
+        I spent almost a week on a conventional neural accelerator. I was about
+        to write the tests when I looked at what I'd built.
       </p>
       <p>“Wait... this... resembles nothing of Talos 1.”</p>
-      <p>Which is probably the worst possible conclusion any sequel should have.</p>
-      <p>
-        After a day of reconsideration, I decided that perhaps the sequel{' '}
-        <em>should</em> be a neuromorphic processor too. Revolutionary thought,
-        I know.
-      </p>
-      <p>
-        The dense architecture was superseded. Some of its experimental
-        components still exist in the repository? Actually, they don't anymore.
-        At least locally. At the time of writing, the cleanup hasn't been
-        committed or published yet, so GitHub still contains evidence of my
-        crimes. 💀
-      </p>
+      <p>Back to spiking neurons.</p>
     </section>
 
     <section data-origin-step="2">
       <h3 id="quadrupled-area">Four times the silicon, zero restraint</h3>
       <p>
-        Regardless, I went back into the same rabbit hole of trying to perfect
-        this architecture, considering I'm being given double the area I had.
-      </p>
-      <p>Actually no — <strong>QUADRUPLED</strong>.</p>
-      <p>Math went wrong there. I probably should not have taken math at all.</p>
-      <p>
-        In the end, I arrived at the conclusion:{' '}
-        <strong>SCALING UP WAS THE ONLY SOLUTION AND NOTHING MORE.</strong>
+        Going from a 1×1 tile to a 2×2 gave me four times the area. So I went
+        from sixteen neurons to sixty-four. Surely scaling up was the answer.
       </p>
       <p><em>(Foreshadowing.)</em></p>
     </section>
 
     <section data-origin-step="3">
       <h2 id="so-i-scaled-up-and-i-scaled-up-smartly">
-        So I scaled up. <em>And I scaled up smartly.</em>
+        So I scaled up. <em>This time with programmable connections.</em>
       </h2>
-      <p>Or so I thought.</p>
       <p>
         We now had <strong>64 persistent LIF neurons</strong>, each with eight
         programmable incoming connection slots, giving us{' '}
@@ -282,7 +230,7 @@ const denseGrid = Array.from({ length: 16 }, (_, i) => ({
         to Carbon for Covalent Bonding.
       </p>
       <p>
-        Talos 1 already used fixed ternary connection signs. Talos 2 lets us
+        Talos 1 already used fixed ternary connection signs. Talos 2A lets us
         actually change those connections without redesigning the circuit. Each
         neuron also has its own threshold, leak, recurrent gain, bias and
         input-event mapping, with its membrane stored as a{' '}

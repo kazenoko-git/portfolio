@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="t2-cover-title t2-cover-desc">
-  <title id="t2-cover-title">Talos 2: scaled up chip with external SRAM and more questions</title>
-  <desc id="t2-cover-desc">Hand-drawn illustration of a larger warm apricot Talos 2 chip on a blueprint sky background with 40 pins, an 8x8 neuron preview and dual signal traces on its screen, connected by four QSPI wires to a tiny mint external SRAM chip, with captions reading scaled up, more questions, and *not to scale.</desc>
+  <title id="t2-cover-title">Talos 2A: scaled up chip with external SRAM and more questions</title>
+  <desc id="t2-cover-desc">Hand-drawn illustration of a larger warm apricot Talos 2A chip on a blueprint sky background with 40 pins, an 8x8 neuron preview and dual signal traces on its screen, connected by four QSPI wires to a tiny mint external SRAM chip, with captions reading scaled up, more questions, and *not to scale.</desc>
   <rect width="900" height="500" fill="#cfe0f5"/>
 
-  <!-- Four QSPI wires connecting Talos 2 to tiny external SRAM -->
+  <!-- Four QSPI wires connecting Talos 2A to tiny external SRAM -->
   <g fill="none" stroke="#1f2433" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
     <path d="M636 168 C668 160, 684 142, 718 138"/>
     <path d="M640 186 C672 178, 688 158, 720 153"/>
@@ -22,7 +22,7 @@
   </g>
   <text x="688" y="92" text-anchor="middle" fill="#2c3e5e" font-family="monospace" font-size="13" font-weight="700">4 wires!</text>
 
-  <!-- Main scaled-up Talos 2 chip (2x2 tile, 40 pins) -->
+  <!-- Main scaled-up Talos 2A chip (2x2 tile, 40 pins) -->
   <g transform="rotate(5 436 250)">
     <!-- 10 pins on top, bottom, left, right -->
     <g fill="none" stroke="#1f2433" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
@@ -55,7 +55,7 @@
     <path d="M434 80V124 M434 366V416 M248 248H292 M576 248H620" fill="none" stroke="#b57a54" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
 
     <!-- Package markings -->
-    <text x="268" y="105" fill="#4f2c1b" font-family="monospace" font-size="13" font-weight="700">TALOS-2 · 2×2</text>
+    <text x="268" y="105" fill="#4f2c1b" font-family="monospace" font-size="13" font-weight="700">TALOS-2A · 2×2</text>
     <text x="530" y="105" fill="#4f2c1b" font-family="monospace" font-size="12">5V/3.3V?</text>
 
     <!-- Inner cream screen -->

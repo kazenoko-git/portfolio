@@ -1,20 +1,20 @@
 ---
-title: "Talos 2: I quadrupled the braincells, made them 582 times slower, and still lost to statistics."
-summary: "A programmable neuromorphic processor, 64 neurons, 512 programmable connection slots, approximately 700 million membrane comparisons, and an increasingly questionable amount of my free time."
+title: "Talos 2A: 64 braincells and a very busy memory bus"
+summary: "I gave 64 spiking neurons programmable connections. Then I found out how much time they spend waiting for memory."
 date: 2026-11-29
-tags: [Talos 2, Verilog, ASIC, GF180MCU, Neuromorphic computing]
+tags: [Talos 2A, Verilog, ASIC, GF180MCU, Neuromorphic computing]
 status: Design report
 draft: false
 featured: true
 featuredOrder: 1
 cover: /images/projects/talos-2-cover.svg
-coverAlt: Hand-drawn illustration of the scaled-up Talos 2 chip in warm apricot on a blueprint sky background, with 40 pins, an external SRAM chip on four QSPI wires, and captions reading scaled up, more questions, and *not to scale.
-coverCaption: Talos 2 cover illustration. Scaled up, more questions, *not to scale.
+coverAlt: Hand-drawn illustration of the scaled-up Talos 2A chip in warm apricot on a blueprint sky background, with 40 pins, an external SRAM chip on four QSPI wires, and captions reading scaled up, more questions, and *not to scale.
+coverCaption: Talos 2A cover illustration. Scaled up, more questions, *not to scale.
 links:
-  - label: Talos 2 — 5 V implementation (main)
-    url: https://github.com/kazenoko-git/Talos/tree/main
-  - label: Talos 2 — 3.3 V implementation (talos2-3v3)
-    url: https://github.com/kazenoko-git/Talos/tree/talos2-3v3
+  - label: Talos 2A — 5 V layout revision
+    url: https://github.com/kazenoko-git/Talos/tree/d59356e9a46ed63310483f0b66a944d2636ed94e
+  - label: Talos 2A — 3.3 V implementation
+    url: https://github.com/kazenoko-git/Talos/tree/55a53fc9ce1355440a150207845427070f12ec1f
   - label: Interactive ASIC layout viewer
     url: https://kazenoko-git.github.io/Talos/
 ---
@@ -32,9 +32,9 @@ import Talos2ScrollStory from '../../src/components/Talos2ScrollStory.astro';
   <a href="#signal-path">Signal path</a>
   <a href="#approximately-700-million-reasons-to-trust-my-verilog">700M checks</a>
   <a href="#my-brain-got-defeated-by-basic-statistics">vs. Statistics</a>
-  <a href="#turning-my-questionable-decisions-into-a-physical-layout">Silicon layout</a>
+  <a href="#from-verilog-to-a-chip-layout">Silicon layout</a>
   <a href="#i-quadrupled-the-braincells-and-made-them-582-times-slower">582× slower</a>
-  <a href="#conclusion">Conclusion</a>
+  <a href="#i-touched-hardware-sort-of">FPGA replay</a>
 </nav>
 
 <section class="talos-chapter talos-chapter-story">
@@ -44,7 +44,7 @@ import Talos2ScrollStory from '../../src/components/Talos2ScrollStory.astro';
 <figure class="talos-figure">
   <div class="chart-heading"><span>EXTERNAL SRAM NETWORK IMAGE</span><span>1,152 bytes total (inside 128 KiB address space)</span></div>
   <svg viewBox="0 0 760 148" role="img" aria-labelledby="t2-mem-title t2-mem-desc">
-    <title id="t2-mem-title">Talos 2 1,152-byte external SRAM memory map</title>
+    <title id="t2-mem-title">Talos 2A 1,152-byte external SRAM memory map</title>
     <desc id="t2-mem-desc">Proportional segmented bar showing 512 bytes for the connection graph (44.4%), 512 bytes for neuron parameters (44.4%), and 128 bytes for signed 16-bit membrane states (11.1%).</desc>
     <rect x="20" y="28" width="314" height="58" rx="6" class="t2-bar-violet" />
     <rect x="340" y="28" width="314" height="58" rx="6" class="t2-bar-good" />
@@ -77,7 +77,7 @@ import Talos2ScrollStory from '../../src/components/Talos2ScrollStory.astro';
 
 ## Making the brain do things
 
-Talos 2 was evaluated using a shared, frozen reservoir image.
+Talos 2A was evaluated using a shared, frozen reservoir image.
 
 Rather than changing the entire graph for every experiment, I wanted to see what the same network could do across eight different temporal tasks:
 
@@ -100,9 +100,7 @@ Does the hardware actually compute the same thing as the software?
 
 On **27 November 2026**, I completed a large RTL comparison using the frozen network image.
 
-The workload consisted of 30,000 unique, balanced synthetic XOR streams. Every stream was evaluated under five marker-loss conditions.
-
-This resulted in:
+I ran 30,000 balanced synthetic XOR streams through five marker-loss conditions each.
 
 <figure class="talos-figure talos-scorecard">
   <div class="chart-heading"><span>RTL VS. SOFTWARE BIT-EXACT AUDIT</span><span>27 November 2026 · 34.30 min on M5 Pro</span></div>
@@ -114,41 +112,13 @@ This resulted in:
   </div>
 </figure>
 
-The number of mismatches?
+Zero mismatches. On an M5 Pro, the audit took 34.30 minutes.
 
-Zero.
-
-I am considerably more surprised than the hardware is.
-
-The simulation used the 64-neuron, eight-connection configuration, with the cache disabled and a behavioural quad-SPI SRAM model.
-
-The host interface uploaded the image, read it back and initiated the network steps through SPI. The test also checked the membrane values after the simulated SRAM writeback.
-
-The full run took 34.30 minutes.
-
-(This was done on an M5 Pro, by the way. 😭)
-
-That is the simulation's execution time, not the inference speed of the eventual chip. Please do not put it on a hardware performance graph and make me cry.
-
-There will be an actual performance graph later.
-
-It will make me cry anyway.
+The test used the full 64-neuron, eight-slot configuration with the cache disabled and a behavioral QSPI SRAM model. It drove uploads, readback and steps through the simulated SPI interface, then checked the membrane values after SRAM writeback.
 
 ## What happens when the brain misses things?
 
-The XOR task requires the readout to distinguish whether two binary values are different.
-
-However, the values are represented within temporal event streams rather than simply being handed to a conventional XOR gate.
-
-The streams also contain marker events that act as cues, helping identify relevant parts of the temporal input.
-
-Removing these markers hides some of the explicit cue information available to the network, without changing the underlying XOR label.
-
-Essentially, I'm taking away some of the instructions and seeing whether the brain can still answer the question.
-
-My school does this too, actually.
-
-The XOR experiment was repeated while independently removing marker events at different probabilities.
+Take two bits, hide them in a stream of events, then ask if they differ. The marker events tell the network where to look. I turned down the chance of each marker surviving and left the other events and the correct answer alone. Same exam, fewer instructions.
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>TEMPORAL XOR UNDER MARKER LOSS</span><span>30k RTL streams (solid) · 128-stream FPGA replay (dashed)</span></div>
@@ -185,6 +155,9 @@ The XOR experiment was repeated while independently removing marker events at di
   <figcaption>Both curves reflect classification accuracy on the synthetic XOR workload — RTL and FPGA matched the software reference on 100% of predictions, including the wrong ones.</figcaption>
 </figure>
 
+<details class="talos-data">
+<summary>RTL results by marker-loss rate</summary>
+
 | Marker loss | Episodes | Correct predictions | Accuracy |
 | --- | ---: | ---: | ---: |
 | 0% | 30,000 | 30,000 | 100.00% |
@@ -193,41 +166,18 @@ The XOR experiment was repeated while independently removing marker events at di
 | 50% | 30,000 | 27,662 | 92.21% |
 | 100% | 30,000 | 25,465 | 84.88% |
 
-These are classification results, not hardware correctness percentages.
+</details>
 
-The RTL agreed with the software on every prediction, including the incorrect ones.
-
-This is a very important distinction.
-
-The hardware can be perfectly correct at computing something that is wrong.
-
-Relatable.
-
-The network retains considerable performance even when all marker events are removed, although this experiment does not establish general robustness outside the synthetic workload.
-
-Also, 100% marker loss does not mean 100% input loss. The other events in the stream are still present.
-
-I'm testing whether it can function with missing cues, not whether it has developed telepathy.
+With every marker removed, the readout still got **84.88%** right on this synthetic task. The other events were still there. No telepathy required.
 
 ## I touched hardware. Sort of.
 
-Simulations are great.
+I took the design out of simulation and ran it on a physical FabricFox iCE40UP5K through fpgas.online.
 
-Unfortunately, the ultimate objective of making hardware is to have hardware.
+The replay covered **704 episodes and 51,392 network steps**. All 64 clean episodes across the eight tasks were classified correctly. The other 640 episodes tested XOR under marker loss.
 
-So I ran Talos 2 on a physical FabricFox iCE40UP5K FPGA using the remote fpgas.online service.
-
-The FPGA configuration used a reported 20 MHz project clock. An RP2350 communicated with the design over SPI at 250 kHz.
-
-Instead of a physical external SRAM chip, this configuration used a 2 KiB FPGA-local serial memory emulator.
-
-The larger physical replay contained 704 fresh episodes and 51,392 network steps.
-
-There were 64 clean episodes, eight for each of the eight temporal tasks, followed by 640 XOR episodes across the five marker-loss conditions.
-
-All 64 clean episodes were classified correctly.
-
-More importantly, all 704 hardware predictions matched their software equivalents. Every spike vector and every membrane state inspected at the query and final checkpoints matched as well.
+<details class="talos-data">
+<summary>FPGA results by marker-loss rate</summary>
 
 | Marker loss | Correct out of 128 | FPGA accuracy |
 | --- | ---: | ---: |
@@ -237,19 +187,15 @@ More importantly, all 704 hardware predictions matched their software equivalent
 | 50% | 114 | 89.06% |
 | 100% | 110 | 85.94% |
 
-The physical sample is smaller than the RTL experiment and uses 128 source streams replayed under different conditions. The percentages should not be directly interpreted as a performance difference between the FPGA and RTL.
+</details>
 
-The FPGA is not smarter or dumber than the simulation.
+The 658.5-second replay includes remote communication and diagnostic reads.
 
-They're executing the same model.
+**What ran on the board:** the processor logic, clocked at a reported 20 MHz and driven over 250 kHz SPI by an RP2350. All 704 predictions matched software. The replay checked predictions and spike vectors, plus membrane states at the query and final checkpoints. A 2 KiB memory emulator inside the FPGA supplied the SRAM responses.
 
-The run took 658.5 seconds, including diagnostic reads and remote communication. Again, this is not inference-only hardware throughput.
+**What still needs a bench test:** the fabricated GF180 chip talking to a real QSPI SRAM on its carrier, along with measured clock limits, latency and power.
 
-This experiment validates the processor on a physical FPGA, but it does not validate the final ASIC, external SRAM chip or carrier board.
-
-Anyways: here's a pic of the seven-segment display dancing because I did not program it to display anything at all.
-
-At least SOMETHING was having fun.
+Meanwhile, the unprogrammed seven-segment display put on its own show.
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>FABRICFOX ICE40UP5K · FPGAS.ONLINE</span><span>Board fpga-4 · unprogrammed seven-segment display</span></div>
@@ -275,7 +221,7 @@ I then compared it with some considerably less elaborate approaches.
   <div class="chart-heading"><span>UCI HAR TEST ACCURACY (2,947 HELD-OUT WINDOWS)</span><span>6 activities · linear ridge readout</span></div>
   <svg viewBox="0 0 760 205" role="img" aria-labelledby="t2-har-title t2-har-desc">
     <title id="t2-har-title">UCI Human Activity Recognition test accuracy comparison</title>
-    <desc id="t2-har-desc">Horizontal bar chart showing Analog sensor moments (12 features) at 84.80%, Encoded event moments (24 features) at 76.18%, and Talos 2 frozen reservoir (64 features) at 70.89%.</desc>
+    <desc id="t2-har-desc">Horizontal bar chart showing Analog sensor moments (12 features) at 84.80%, Encoded event moments (24 features) at 76.18%, and Talos 2A frozen reservoir (64 features) at 70.89%.</desc>
     <text class="chart-label" x="20" y="42">Analog sensor moments (12 feat.)</text>
     <rect x="260" y="24" width="420" height="28" rx="6" class="t2-bar-track" />
     <rect x="260" y="24" width="356" height="28" rx="6" class="t2-bar-good" />
@@ -286,7 +232,7 @@ I then compared it with some considerably less elaborate approaches.
     <rect x="260" y="84" width="320" height="28" rx="6" class="t2-bar-mid" />
     <text class="t2-svg-dark" x="740" y="103" text-anchor="end">76.18%</text>
 
-    <text class="chart-label" x="20" y="162">My elaborate brain (64 feat.)</text>
+    <text class="chart-label" x="20" y="162">Talos 2A reservoir (64 feat.)</text>
     <rect x="260" y="144" width="420" height="28" rx="6" class="t2-bar-track" />
     <rect x="260" y="144" width="298" height="28" rx="6" class="t2-bar-bad" />
     <text class="t2-svg-dark" x="740" y="163" text-anchor="end">70.89%</text>
@@ -294,55 +240,44 @@ I then compared it with some considerably less elaborate approaches.
   <figcaption>Frozen reservoir image reused without task-specific graph training or tuning against test labels.</figcaption>
 </figure>
 
+<details class="talos-data">
+<summary>Activity recognition results</summary>
+
 | Method | Features | Test accuracy |
 | --- | ---: | ---: |
 | Analog sensor moments | 12 | 84.80% |
 | Encoded event moments | 24 | 76.18% |
-| My unnecessarily elaborate brain | 64 | 70.89% |
+| Talos 2A frozen reservoir | 64 | 70.89% |
 
-Oh.
+</details>
 
-I have made a programmable spiking processor that loses to averages, standard deviations and mean absolute successive differences.
+The best baseline needed twelve features and some basic statistics. My sixty-four spiking neurons came third. Oh.
 
-This is fine. Everything is fine.
-
-The same reservoir image was reused without task-specific graph training or tuning against the test labels.
-
-This does not establish that a spiking reservoir cannot perform better on the dataset. It does establish that my existing configuration cannot justify a general classification advantage over simpler feature extraction.
-
-Six representative sensor windows were also replayed through the submission RTL. All 774 network steps matched the software reference.
-
-Two of those six predictions were incorrect in both implementations.
-
-At least it's consistently wrong.
+I reused the frozen graph across tasks without tuning it for activity recognition. Six sensor windows also went through the submission RTL. All 774 steps matched software, including the two windows both implementations misclassified.
 
 </section>
 
 <section class="talos-chapter talos-chapter-silicon">
 
-## Turning my questionable decisions into a physical layout
+## From Verilog to a chip layout
 
-The Talos 2 design targets a 2×2 GF180MCU D tile.
+The Talos 2A design targets a 2×2 GF180MCU D tile.
 
 On **28 November 2026**, the original 5 V fabrication CI workflows passed for source commit `d59356e9a46ed63310483f0b66a944d2636ed94e`.
 
 The layout measures **711.2 × 325.36 micrometres**.
 
-That's quite a small area in which to contain all my suffering.
-
 <figure class="talos-figure">
-  <div class="chart-heading"><span>TALOS 2 · 5 V GDS LAYOUT (GF180MCU D)</span><span>711.2 × 325.36 µm · 50.62% core utilisation</span></div>
-  <img src="/images/talos-2/gds-5v.png" alt="2D GDS physical layout render of the 5 V Talos 2 ASIC on a 2x2 GF180MCU D tile measuring 711.2 by 325.36 micrometres" loading="lazy" />
+  <div class="chart-heading"><span>Talos 2A · 5 V GDS LAYOUT (GF180MCU D)</span><span>711.2 × 325.36 µm · 50.62% core utilisation</span></div>
+  <img src="/images/talos-2/gds-5v.png" alt="2D GDS physical layout render of the 5 V Talos 2A ASIC on a 2x2 GF180MCU D tile measuring 711.2 by 325.36 micrometres" loading="lazy" />
   <figcaption>The 5 V physical layout from the 28 November 2026 fabrication CI run (commit <code>d59356e</code>). All 64 neurons, the pipelined LIF engine, SPI peripheral, and QSPI controller packed into 113,235 µm² of standard cells — <a href="https://kazenoko-git.github.io/Talos/">explore it interactively here</a>.</figcaption>
 </figure>
 
-### How many volts does my brain need?
+### Two voltage variants
 
-Talos 2 has two physical implementation variants, designed for 5 V and 3.3 V operation respectively. Both implement the same intended processor architecture.
+Talos 2A has two physical implementation variants, designed for 5 V and 3.3 V operation respectively. Both implement the same intended processor architecture.
 
-I've prepared both variants so the ASIC organisers can select whichever implementation is compatible with their shuttle's tile supply and integration requirements.
-
-Because clearly, preparing one physical implementation wasn't enough.
+The 40 MHz design appears in the Tiny Tapeout GF 26f datasheet as [project Ø258](https://tinytapeout.github.io/tinytapeout-gf-26f/datasheet.pdf#page=102).
 
 | Specification | 5 V variant | 3.3 V variant |
 | --- | ---: | ---: |
@@ -356,35 +291,7 @@ Because clearly, preparing one physical implementation wasn't enough.
 
 The lower-voltage implementation occupies more standard-cell area in its selected physical configuration and targets a lower core clock.
 
-The 5 V implementation lives on the `main` branch, while the 3.3 V implementation lives on `talos2-3v3`.
-
-Please do not interpret the existence of two variants as permission to connect either one to whatever voltage happens to be available.
-
-### The art of having positive numbers
-
-All nine extracted timing corners passed for both physical variants.
-
-The original 5 V implementation had a worst setup slack of **+2.83236 ns** and a worst hold slack of **+0.04416 ns**.
-
-Yes, that second number is positive.
-
-Yes, I would prefer it to be considerably more positive.
-
-The 3.3 V implementation has a worst setup slack of **+2.04236 ns** and a worst hold slack of **+0.17129 ns**.
-
-It also reports zero slew, fanout or capacitance violations across all nine corners.
-
-These are extracted physical-design timing results, not measurements from an actual manufactured chip.
-
-### Making the fabrication tools stop screaming
-
-Both physical implementation variants passed all twelve applicable project prechecks. Final metal fill, assembled-chip density verification and shuttle-level signoff remain part of the fabrication integration process.
-
-The 5 V routed gate-level simulation also passed, including model upload, readback and comparison against the software reference, and the 3.3 V precheck covered 739 geometry rule categories and 24 antenna rule categories.
-
-That's a lot of opportunities for a fabrication tool to tell me I've done something stupid.
-
-You can [look at my suffering in the layout viewer](https://kazenoko-git.github.io/Talos/).
+Both variants passed extracted timing and project prechecks. The 5 V design also passed a routed gate-level simulation covering model upload, readback and comparison against software. That **+0.04416 ns** of worst hold slack did pass. I would still like to buy it some breathing room.
 
 </section>
 
@@ -392,47 +299,32 @@ You can [look at my suffering in the layout viewer](https://kazenoko-git.github.
 
 ## I quadrupled the braincells and made them 582 times slower
 
-29 November 2026.
+Talos 1 had sixteen neurons and one shared calculator. Talos 2A had sixty-four neurons and still one shared calculator. I was counting on the higher clock and pipelining to make up the difference.
 
-I was finishing this report when a rather unfortunate thought entered my mind.
-
-Talos 1 had sixteen neurons.
-
-Talos 2 has sixty-four neurons.
-
-Talos 1 had one shared arithmetic unit.
-
-Talos 2 has one shared arithmetic unit.
-
-...
-
-Oh no.
-
-I decided to evaluate the actual network-step latency of both architectures.
-
-I was hoping the higher clock frequency, pipelined arithmetic and improved memory interface would compensate for the larger network.
-
-They did not.
+Then I ran the numbers.
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>NETWORK-STEP LATENCY TO SCALE</span><span>RTL-derived at target clock · excludes host SPI overhead</span></div>
   <svg viewBox="0 0 760 155" role="img" aria-labelledby="t2-lat-title t2-lat-desc">
-    <title id="t2-lat-title">Talos 1 versus Talos 2 network-step latency</title>
-    <desc id="t2-lat-desc">Scale comparison showing Talos 1 at 1.0 microsecond (16 cycles at 16 MHz) as a tiny sliver next to Talos 2 at 582.4 microseconds (23,296 cycles at 40 MHz) — 582 times slower per step.</desc>
+    <title id="t2-lat-title">Talos 1 versus Talos 2A network-step latency</title>
+    <desc id="t2-lat-desc">Scale comparison showing Talos 1 at 1.0 microsecond (16 cycles at 16 MHz) as a tiny sliver next to Talos 2A at 582.4 microseconds (23,296 cycles at 40 MHz) — 582 times slower per step.</desc>
     <text class="chart-label" x="20" y="42">Talos 1 (16 neurons)</text>
     <rect x="200" y="24" width="520" height="28" rx="6" class="t2-bar-track" />
     <rect x="200" y="24" width="3" height="28" rx="1.5" class="t2-bar-good" />
     <text class="t2-svg-dark" x="214" y="43">1.0 µs (16 cycles)</text>
 
-    <text class="chart-label" x="20" y="104">Talos 2 (64 neurons)</text>
+    <text class="chart-label" x="20" y="104">Talos 2A (64 neurons)</text>
     <rect x="200" y="86" width="520" height="28" rx="6" class="t2-bar-bad" />
     <text x="460" y="104" text-anchor="middle" class="t2-svg-title">582.4 µs (23,296 cycles) · 582× slower</text>
-    <text class="t2-svg-note" x="200" y="138">That tiny green sliver on the top row is not a rendering bug.</text>
+    <text class="t2-svg-note" x="200" y="138">Talos 1’s bar is enlarged to stay visible.</text>
   </svg>
-  <figcaption>Even normalised by neuron count, Talos 2 delivers ~146× lower neuron-update throughput than Talos 1.</figcaption>
+  <figcaption>Even normalised by neuron count, Talos 2A delivers ~146× lower neuron-update throughput than Talos 1.</figcaption>
 </figure>
 
-| Metric | Talos 1 | Talos 2 (5 V) |
+<details class="talos-data">
+<summary>Clock, cycles and throughput</summary>
+
+| Metric | Talos 1 | Talos 2A (5 V) |
 | --- | ---: | ---: |
 | Neurons | 16 | 64 |
 | Target core clock | 16 MHz | 40 MHz |
@@ -442,47 +334,13 @@ They did not.
 | Approximate network steps/sec | 1,000,000 | 1,717 |
 | Approximate neuron updates/sec | 16,000,000 | 109,890 |
 
-These figures are architecture and RTL-derived results evaluated at their respective target clock frequencies, not measurements from fabricated ASICs. They exclude host communication and associated software overhead.
+</details>
 
-I would also like to clarify that there is no missing decimal point in the Talos 2 latency.
-
-I checked.
-
-I prayed.
-
-I coped.
-
-And most importantly:
-
-I hoped.
-
-The decimal point remained where it was.
-
-Talos 2 takes approximately **582 times longer to complete one network step** than Talos 1.
-
-But wait! Talos 2 has four times as many neurons, so perhaps comparing complete network steps is unfair?
-
-Let's normalise by neuron count.
-
-Approximately **146 times lower neuron-update throughput**.
-
-Oh.
+The comparison uses RTL cycle counts at each design’s target clock and excludes host communication. Even per neuron, Talos 2A updates about **146× fewer neurons per second**. I checked the decimal point.
 
 ## Why is it so slow?
 
-The shared arithmetic engine was initially my main suspect.
-
-However, the more significant problem is the memory architecture.
-
-Talos 1 stores its neuron states internally and uses a fixed connection pattern. It can update its small network without continuously retrieving graph information, parameters and membrane states from an external serial memory.
-
-Talos 2 is considerably more flexible.
-
-That flexibility comes with a cost.
-
-The processor needs to retrieve neuron parameters, traverse programmable connections, read existing membrane states and write the updated states back to external SRAM.
-
-The selected architecture transfers approximately **1,280 bytes of payload** per complete network step:
+I blamed the calculator first. But Talos 1 keeps its state on-chip and has a fixed wiring pattern. Talos 2A fetches the wiring, parameters and membrane values over QSPI every step, then sends the new membrane values back.
 
 <figure class="talos-figure">
   <div class="chart-heading"><span>EXTERNAL SRAM TRAFFIC PER STEP</span><span>1,280 bytes payload (excluding QSPI protocol overhead)</span></div>
@@ -501,22 +359,7 @@ The selected architecture transfers approximately **1,280 bytes of payload** per
   </svg>
 </figure>
 
-- 512 bytes of graph information.
-- 512 bytes of neuron parameters.
-- 128 bytes of membrane reads.
-- 128 bytes of membrane writes.
-
-This excludes additional memory protocol overhead.
-
-The chip spends much of its time moving the information required for computation rather than performing the arithmetic itself.
-
-Ladies and gentlemen:
-
-The von Neumann bottleneck.
-
-I built a brain-inspired processor and rediscovered one of the most fundamental problems in conventional computer architecture.
-
-At least I am consistent.
+There it is. The von Neumann bottleneck. I built a brain-inspired chip and spent most of a step moving bytes.
 
 ## What if I gave them four calculators?
 
@@ -533,33 +376,9 @@ Even an ideal fourfold reduction in the entire current step latency would give:
   <span class="equation-foot">Idealised best case: still ~146× slower than Talos 1, and needs ≥ 34.3 MHz QSPI clock (SRAM limit: 20 MHz).</span>
 </div>
 
-Still approximately 146 times longer per network step than Talos 1.
-
-And that is an idealised calculation, not a predicted result from a four-engine implementation.
-
-Duplicating only the arithmetic units would not make the memory subsystem four times faster.
-
-To achieve that hypothetical 145.6 µs network step, the existing memory workload would require approximately **8.79 MB/s** of payload bandwidth, with additional capacity needed for protocol overhead.
-
-With the existing transaction structure, the engineering analysis estimated that this would require at least a **34.3 MHz** quad-SPI memory clock.
-
-The intended SRAM has a **20 MHz** limit.
-
-Oh.
-
-What about four separate quad-SPI channels?
-
-That would require sixteen bidirectional data wires for the data channels alone.
-
-The current chip interface cannot accommodate them.
-
-Oh.
+That 145.6 µs target needs **8.79 MB/s** of payload bandwidth. With the transaction overhead in this design, I estimated a minimum QSPI clock of **34.3 MHz**. The intended SRAM tops out at **20 MHz**. Four independent QSPI channels would need sixteen bidirectional data pins alone.
 
 ## What if I just made everything bigger?
-
-Area.
-
-That thing I apparently forgot existed.
 
 A separate synthesis investigation using the existing limited 5 V standard-cell library produced the following mapped-area estimates:
 
@@ -574,7 +393,7 @@ The available core area is approximately **223,686 µm²**.
 <figure class="talos-figure">
   <div class="chart-heading"><span>CORE AREA BUDGET (2×2 GF180MCU TILE)</span><span>223,686 µm² available core area</span></div>
   <svg viewBox="0 0 760 205" role="img" aria-labelledby="t2-area-title t2-area-desc">
-    <title id="t2-area-title">Talos 2 silicon core area budget comparison</title>
+    <title id="t2-area-title">Talos 2A silicon core area budget comparison</title>
     <desc id="t2-area-desc">Bar chart comparing available core area of 223,686 square micrometres against the 5 V variant (113,235 square micrometres, 50.6%), the 3.3 V variant (136,004 square micrometres, 60.8%), and a hypothetical 4-engine design exceeding 301,000 square micrometres beyond the tile boundary.</desc>
     <text class="chart-label" x="20" y="46">5 V implementation</text>
     <rect x="210" y="28" width="166" height="28" rx="6" class="t2-bar-good" />
@@ -594,108 +413,17 @@ The available core area is approximately **223,686 µm²**.
   <figcaption>Preliminary synthesis-based screening estimates — even 64 bytes of separate staging flip-flops alone cost ~32,600 µm² before access logic.</figcaption>
 </figure>
 
-Adding three more complete engines to the existing implementation would push the rough area estimate above 301,000 µm².
+Three extra arithmetic units alone would bring estimated utilisation to about **76%** before buffering, scheduling and routing. Even 64 bytes of staging registers would cost **32,600 µm²** before access logic. Sixty-four *bytes*.
 
-That does not fit.
-
-Adding only three additional arithmetic units would produce an estimated utilisation of approximately 76%, before accounting for additional buffering, scheduling logic and routing repairs.
-
-And even if those arithmetic units could be physically accommodated, the memory bandwidth problem would still remain.
-
-Surely buffering would help, though?
-
-Under the same synthesis assumptions, even 64 bytes of separate staging registers require approximately **32,600 µm²** of flip-flop area alone, excluding their access logic.
-
-SIXTY-FOUR BYTES.
-
-Not kilobytes.
-
-Bytes.
-
-I would like to have a word with the physical manifestation of digital storage.
-
-These figures are preliminary synthesis-based screening estimates. They are not the results of a completed four-engine place-and-route experiment.
-
-Nevertheless, they explain why simply duplicating the existing computation hardware is unlikely to produce the design I want within the available tile.
+These were synthesis estimates. The four-engine design stayed on paper.
 
 </section>
 
 <section class="talos-chapter talos-chapter-constraints">
 
-## Congratulations! I have discovered engineering constraints.
+## Where I stopped
 
-I wanted:
-
-- More neurons.
-- More precision.
-- Programmable connections.
-- Programmable neuron dynamics.
-- Better memory support.
-- Higher performance.
-- A small chip.
-
-Apparently, these are not all independent variables.
-
-Who could have possibly predicted this?
-
-(Every computer architect.)
-
-<figure class="talos-figure">
-  <div class="chart-heading"><span>THE SILICON TRADE-OFF TRIANGLE</span><span>Pick two — physics takes the third</span></div>
-  <svg viewBox="0 0 760 220" role="img" aria-labelledby="t2-tri-title t2-tri-desc">
-    <title id="t2-tri-title">Engineering constraint triangle for Talos 2</title>
-    <desc id="t2-tri-desc">Triangle showing Programmability (64x8 ternary + INT16) at top, Tiny Area (2x2 GF180 tile) at bottom left, and High Throughput (microsecond steps) at bottom right, with Talos 2 positioned firmly on the edge between Programmability and Tiny Area while sacrificing throughput.</desc>
-    <polygon points="380,32 180,178 580,178" fill="#e5edf8" fill-opacity="0.55" stroke="#1f2433" stroke-width="2" />
-    {/* Active edge highlight: Programmability <-> Tiny Area */}
-    <line x1="380" y1="32" x2="180" y2="178" stroke="#4d7358" stroke-width="5" stroke-linecap="round" />
-    {/* Talos 2 marker on that edge */}
-    <circle cx="280" cy="105" r="10" fill="#f6c9a5" stroke="#1f2433" stroke-width="2.5" />
-    <text x="165" y="98" text-anchor="middle" class="t2-svg-dark">TALOS 2 LIVES HERE</text>
-    <text x="165" y="114" text-anchor="middle" class="t2-svg-note">programmable + fits tile</text>
-    {/* Vertices */}
-    <circle cx="380" cy="32" r="7" fill="#355c8a" />
-    <text x="380" y="18" text-anchor="middle" class="t2-svg-dark">PROGRAMMABILITY (64×8 + INT16)</text>
-    <circle cx="180" cy="178" r="7" fill="#4d7358" />
-    <text x="180" y="202" text-anchor="middle" class="t2-svg-dark">TINY AREA (2×2 tile)</text>
-    <circle cx="580" cy="178" r="7" fill="#a94f32" />
-    <text x="580" y="202" text-anchor="middle" class="t2-svg-dark">SPEED (blocked by QSPI)</text>
-  </svg>
-</figure>
-
-The current architecture prioritises programmability and fitting the design into the available area.
-
-Its external memory organisation avoids storing the complete programmable network in expensive on-chip flip-flops, but introduces substantial transfer overhead.
-
-The obvious next architectural investigation is not simply adding more arithmetic units.
-
-It is improving how information reaches those arithmetic units.
-
-Possible directions include:
-
-- Keeping frequently accessed membrane states in local storage.
-- Prefetching graph information and neuron parameters.
-- Overlapping arithmetic with memory transfers.
-- Reducing repeated transfers through more compact representations.
-- Exploring banked memory architectures.
-- Introducing parallel arithmetic engines once the memory subsystem can actually feed them.
-
-These are future research directions, not features of the submitted Talos 2 implementation.
-
-Considering the magnitude of this performance regression and the approaching submission deadline, I decided to do something surprisingly mature.
-
-Freeze the architecture.
-
-No last-minute redesign.
-
-No four-engine experiment masquerading as a finished chip.
-
-No pretending that the performance regression doesn't exist.
-
-It works. It is extensively validated. It is significantly more programmable than Talos 1.
-
-It is also considerably slower.
-
-All of those statements can be true simultaneously.
+I froze the architecture for submission. The 2×2 tile could fit a programmable spiking network by putting its working data in external SRAM. The cost was paying for those transfers every step.
 
 ## How much power does the brain consume?
 
@@ -716,92 +444,15 @@ The older routed 5 V design's nominal power report estimates approximately **23.
   <figcaption>Estimated from assumed switching activity for the older 5 V layout only; excludes SRAM, host, pads, regulators, and 3.3 V variant.</figcaption>
 </figure>
 
-This consists of:
+The estimate assumes switching activity for the older 5 V core and excludes the pads, SRAM, host and power conversion. Clock and sequential logic account for nearly all of it. Apparently remembering things and knowing when to do things costs more than doing things.
 
-- Sequential logic: 13.588 mW.
-- Clock network: 9.289 mW.
-- Combinational logic: 0.592 mW.
-
-Apparently, remembering things and knowing when to do things are considerably more expensive than doing things.
-
-Once again, relatable.
-
-These are estimated values based on assumed switching activity, not measurements from fabricated silicon or task-driven power measurements.
-
-They also exclude the SRAM, host, pads, regulators and voltage conversion.
-
-This estimate belongs specifically to the older 5 V implementation. It is not a power estimate for the 3.3 V variant.
-
-And no, we cannot simply take this number, multiply it by a voltage ratio and pretend we've characterised the other implementation.
-
-Given the network-step latency and the additional external hardware required, I also cannot establish any energy-per-inference advantage over conventional microcontrollers from this estimate.
-
-Actual task-driven power and end-to-end execution measurements are needed.
-
-I cannot claim a complete low-power system advantage from this report alone.
-
-## Things that still need to happen
-
-The processor has undergone RTL validation, physical FPGA replay, physical-design checks and functional gate-level simulation.
-
-But there are still several things left to do.
-
-- Coordinate with the ASIC organisers to select the appropriate physical implementation for fabrication.
-- Complete final shuttle integration and assembled-chip density verification.
-- Validate a real external quad-SPI SRAM.
-- Build and electrically validate the carrier board.
-- Measure actual fabricated-silicon timing and power.
-- Compare complete system performance and energy against conventional microcontrollers.
-- Investigate a more efficient memory architecture.
-- Investigate why my brain loses to statistics.
-
-The last two may take a while.
+A bench run needs to measure power during a real workload and time the whole path, from sending an input to reading the output. That’s the comparison I’d need before putting energy per inference next to a microcontroller’s.
 
 ## Conclusion
 
-So, did I finally make a brain?
+I made sixty-four numbers that influence each other, occasionally scream in binary and have to call external memory for their stuff.
 
-Still no.
-
-I made sixty-four numbers that influence each other, have configurable relationships, occasionally scream in binary and use external storage because their creator couldn't afford to give them everything internally.
-
-But this time, they are programmable.
-
-They have been simulated across millions of timesteps.
-
-They have run on a physical FPGA.
-
-They have two physical ASIC implementation variants.
-
-And they have demonstrated both interesting temporal behaviour and very real limitations.
-
-I also quadrupled the neuron count, increased the clock frequency, introduced pipelining, implemented programmable connectivity and upgraded the memory interface.
-
-The result?
-
-582.4 times the network-step latency.
-
-I understand computer architecture considerably better now.
-
-At what cost?
-
-Approximately 581.4 additional microseconds.
-
-Talos 2 does not establish that neuromorphic computing is inherently faster, more efficient or more accurate than conventional computing.
-
-In fact, my particular implementation demonstrates how greater programmability can introduce substantial architectural overhead, and how memory movement can dominate the performance of an otherwise functional computational engine.
-
-What it does establish is that I can build and validate a small programmable spiking processor, investigate how it behaves and identify where it falls short.
-
-Which was the point.
-
-Research is not about making every number bigger, unless the number in question is the number of experiments you have conducted.
-
-It is also not about pretending every decision you made was a good one.
-
-Sometimes the most useful result is discovering precisely why your design doesn't accomplish something you expected it to.
-
-Also, I now have sixty-four braincells to blame when something goes wrong.
+They ran on an FPGA. They lost to basic statistics. And when I tried to explain the extra **581.4 microseconds** per step, the trail led straight to four QSPI wires.
 
 Thank you to **Hack Club** and the **ASIC** organisers for making this possible and giving students the opportunity to design, verify and submit real silicon.
 
@@ -809,11 +460,11 @@ Thank you to **Hack Club** and the **ASIC** organisers for making this possible 
 
 Don't trust me. Run it yourself.
 
-### Current implementations
+### Layout revisions and shuttle listing
 
-- [Talos 2 — 5 V implementation](https://github.com/kazenoko-git/Talos/tree/main)
-- [Talos 2 — 3.3 V implementation](https://github.com/kazenoko-git/Talos/tree/talos2-3v3)
-- [Current submission datasheet](https://github.com/kazenoko-git/Talos/blob/main/docs/info.md)
+- [Talos 2A — 5 V implementation](https://github.com/kazenoko-git/Talos/tree/d59356e9a46ed63310483f0b66a944d2636ed94e)
+- [Talos 2A — 3.3 V implementation](https://github.com/kazenoko-git/Talos/tree/55a53fc9ce1355440a150207845427070f12ec1f)
+- [Tiny Tapeout GF 26f datasheet, project Ø258](https://tinytapeout.github.io/tinytapeout-gf-26f/datasheet.pdf#page=102)
 - [Interactive ASIC layout viewer](https://kazenoko-git.github.io/Talos/)
 
 ### Historical experimental evidence
