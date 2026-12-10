@@ -40,6 +40,8 @@ export function startJourney() {
   const popupTitle = root.querySelector<HTMLElement>('[data-popup-title]')!;
   const popupSummary = root.querySelector<HTMLElement>('[data-popup-summary]')!;
   const popupKind = root.querySelector<HTMLElement>('[data-popup-kind]')!;
+  const popupCover =
+    root.querySelector<HTMLImageElement>('[data-popup-cover]')!;
   const popupOpen = root.querySelector<HTMLAnchorElement>('[data-popup-open]')!;
   const pause = root.querySelector<HTMLButtonElement>('[data-flight-pause]')!;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -86,6 +88,10 @@ export function startJourney() {
       popupSummary.textContent = card.dataset.summary ?? '';
       popupKind.textContent = card.dataset.kind ?? '';
       popupOpen.href = card.href;
+      const cover = card.querySelector('img')?.getAttribute('src');
+      popupCover.hidden = !cover;
+      if (cover) popupCover.src = cover;
+      else popupCover.removeAttribute('src');
     }
     requestDraw();
   }
@@ -99,7 +105,7 @@ export function startJourney() {
         focus !== active
       )
         select(null);
-    }, 180);
+    }, 360);
   }
   cards.forEach((card) => {
     card.addEventListener('pointerenter', (e) => {
