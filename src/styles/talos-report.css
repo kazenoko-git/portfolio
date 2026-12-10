@@ -924,7 +924,8 @@ body.theme-talos {
 
     .talos-layout-shot img {
       animation: talos-layout-zoom linear both;
-      animation-timeline: --talos-layout;
+      --talos-shot-timeline: --talos-layout;
+      animation-timeline: var(--talos-shot-timeline);
       animation-range: entry 30% cover 65%;
     }
 
@@ -932,7 +933,8 @@ body.theme-talos {
       transform-origin: left;
       transform-box: fill-box;
       animation: talos-latency-grow linear both;
-      animation-timeline: view();
+      --talos-shot-timeline: view();
+      animation-timeline: var(--talos-shot-timeline);
       animation-range: entry 10% cover 37%;
     }
   }
