@@ -110,32 +110,21 @@ const billboardItems = Array.from(
       aria-label="Selected billboard"
     >
       <img class="billboard-popup-cover" data-popup-cover alt="" hidden />
-      <p class="eyebrow" data-popup-kind></p>
-      <h2 data-popup-title></h2>
-      <p data-popup-summary></p>
-      <a data-popup-open href="/projects/">
-        Open page ↗
-      </a>
+      <div class="billboard-popup-copy">
+        <p class="eyebrow" data-popup-kind></p>
+        <h2 data-popup-title></h2>
+        <p data-popup-summary></p>
+        <a data-popup-open href="/projects/">
+          Open page ↗
+        </a>
+      </div>
       <button data-popup-close aria-label="Close billboard description">
         ×
       </button>
     </aside>
     <div class="journey-intro" data-journey-intro>
-      <div class="journey-name">
-        <svg viewBox="0 0 520 125" role="img" aria-label="Ivan Samuel">
-          <defs>
-            <path id="city-name-arc" d="M12 102 Q260 25 508 102" />
-          </defs>
-          <text>
-            <textPath
-              href="#city-name-arc"
-              startOffset="50%"
-              text-anchor="middle"
-            >
-              Ivan Samuel
-            </textPath>
-          </text>
-        </svg>
+      <div class="journey-name" data-journey-name>
+        Ivan Samuel
       </div>
       <a
         href="#city-ascent"
@@ -167,26 +156,58 @@ const billboardItems = Array.from(
 </section>
 
 <style>
-  .billboard-popup {
+  .billboard-popup:not([hidden]) {
     z-index: 2002;
     inset: 50% auto auto 50%;
-    width: min(560px, calc(100% - 2rem));
-    max-height: calc(100svh - 8rem);
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 1fr);
+    align-items: center;
+    gap: 0.8rem;
+    width: min(27rem, calc(100% - 2rem));
+    max-height: min(17rem, calc(100svh - 6rem));
+    padding: 0.8rem;
     overflow: auto;
-    padding: 1rem clamp(1rem, 4vw, 1.5rem);
     transform: translate(-50%, -50%);
+  }
+
+  .billboard-popup:has(.billboard-popup-cover[hidden]) {
+    grid-template-columns: 1fr;
   }
 
   .billboard-popup-cover:not([hidden]) {
     display: block;
     width: 100%;
-    max-height: min(32svh, 280px);
-    margin: 1.6rem 0 1rem;
+    max-height: 8rem;
     object-fit: contain;
   }
 
-  .billboard-popup > button {
-    z-index: 1;
+  .billboard-popup-copy {
+    min-width: 0;
+    padding-right: 1.5rem;
+  }
+
+  .billboard-popup-copy .eyebrow {
+    margin: 0;
+  }
+
+  .billboard-popup-copy h2 {
+    margin-block: 0.3rem;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.15;
+  }
+
+  .billboard-popup-copy > p:not(.eyebrow) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 0 0 0.35rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  .billboard-popup-copy a {
+    font-size: 0.75rem;
   }
 
   .journey-ascent {
@@ -227,20 +248,25 @@ const billboardItems = Array.from(
 
   .journey-name {
     position: absolute;
-    inset: clamp(4.75rem, 11svh, 8.5rem) 0 auto;
-    width: clamp(16rem, 37vw, 33rem);
-    max-width: calc(100% - 2rem);
-    margin-inline: auto;
+    top: clamp(6.5rem, 15svh, 10rem);
+    left: 50%;
+    width: max-content;
+    color: #eef4e6;
+    font: 700 clamp(2.1rem, 4vw, 3rem)/1 var(--display);
+    letter-spacing: -0.045em;
+    text-shadow: 0 2px 8px #0b100f;
+    transform: translateX(-50%) perspective(240px) rotateX(-38deg);
   }
 
-  .journey-name svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    fill: #eef4e6;
-    font: 700 70px var(--display);
-    letter-spacing: -0.045em;
-    filter: drop-shadow(0 2px 6px #0b100f);
+  .is-live .journey-name[data-projected] {
+    inset: 0 auto auto 0;
+    display: grid;
+    place-items: center;
+    width: 520px;
+    height: 100px;
+    transform: var(--name-projection);
+    transform-origin: 0 0;
+    font-size: 82px;
   }
 
   .journey-scroll {
