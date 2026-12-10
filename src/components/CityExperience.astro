@@ -121,9 +121,37 @@ const billboardItems = Array.from(
       </button>
     </aside>
     <div class="journey-intro" data-journey-intro>
-      <p class="journey-name">Ivan Samuel</p>
-      <a href="#city-ascent" class="journey-scroll">
-        Scroll to explore <span aria-hidden="true">↓</span>
+      <div class="journey-name">
+        <svg viewBox="0 0 520 125" role="img" aria-label="Ivan Samuel">
+          <defs>
+            <path id="city-name-arc" d="M12 102 Q260 25 508 102" />
+          </defs>
+          <text>
+            <textPath
+              href="#city-name-arc"
+              startOffset="50%"
+              text-anchor="middle"
+            >
+              Ivan Samuel
+            </textPath>
+          </text>
+        </svg>
+      </div>
+      <a
+        href="#city-ascent"
+        class="journey-scroll"
+        aria-label="Scroll to explore"
+      >
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+          <path
+            d="M16 5v21M7 17l9 9 9-9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
       </a>
     </div>
     <div class="journey-bottom">
@@ -199,15 +227,20 @@ const billboardItems = Array.from(
 
   .journey-name {
     position: absolute;
-    inset: clamp(5.25rem, 15svh, 10rem) 1rem auto;
-    margin: 0;
-    color: #eef4e6;
-    font: 700 clamp(2.1rem, 5.5vw, 4.5rem)/1 var(--display);
+    inset: clamp(4.75rem, 11svh, 8.5rem) 0 auto;
+    width: clamp(16rem, 37vw, 33rem);
+    max-width: calc(100% - 2rem);
+    margin-inline: auto;
+  }
+
+  .journey-name svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: #eef4e6;
+    font: 700 70px var(--display);
     letter-spacing: -0.045em;
-    text-align: center;
-    text-shadow:
-      0 2px 20px #0b100f,
-      0 1px 6px #0b100f;
+    filter: drop-shadow(0 2px 6px #0b100f);
   }
 
   .journey-scroll {
@@ -215,16 +248,13 @@ const billboardItems = Array.from(
     right: max(4%, env(safe-area-inset-right));
     bottom: max(22px, env(safe-area-inset-bottom));
     pointer-events: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.7rem;
-    min-height: 44px;
-    padding: 0.4rem 0.85rem;
-    border-radius: 0.4rem;
+    display: grid;
+    place-items: center;
+    width: clamp(48px, 5vw, 64px);
+    aspect-ratio: 1;
+    border-radius: 50%;
     color: #101b15;
     background: #e6edce;
-    font-weight: 700;
-    text-decoration: none;
   }
 
   .journey-scroll:hover {
