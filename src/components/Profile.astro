@@ -39,13 +39,17 @@ const entries = await frontpageContent();
     </h1>
     <p class="profile-lead">I like figuring out how things work.</p>
     <p>
-      I’m interested in silicon, neuromorphic computing, software, and research.
-      This is where I collect what I’m making and the questions I’m working
-      through.
+      I design spiking processors and build language models. I write about how I
+      test them and what happens when the results surprise me.
     </p>
     <div class="profile-current">
-      <span class="eyebrow">Currently</span>
-      <p>A first neuromorphic NPU design for Hack Club ASIC.</p>
+      <span class="eyebrow">Selected work</span>
+      <p>
+        <a href="/writing/talos-2/">Talos 2A</a> is a 64-neuron spiking
+        processor I built for Hack Club ASIC and tested on an FPGA.
+        <a href="/projects/telos/">Telos</a> is where I experiment with language
+        model architectures and training.
+      </p>
     </div>
     <section id="city-contents" class="profile-latest">
       <div class="section-heading">
@@ -67,11 +71,7 @@ const entries = await frontpageContent();
     </section>
     <section class="profile-contact">
       <p class="eyebrow">Contact & elsewhere</p>
-      {site.email ? (
-        <a href={`mailto:${site.email}`}>{site.email} ↗</a>
-      ) : (
-        <p>Contact details coming soon.</p>
-      )}
+      {site.email ? <a href={`mailto:${site.email}`}>{site.email} ↗</a> : null}
       {site.socials.map((link) => (
         <a href={link.url}>{link.label} ↗</a>
       ))}
