@@ -1,12 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 900 472.5" role="img" aria-labelledby="title">
   <title id="title">Talos 2A and its very busy memory bus</title>
-  <rect width="900" height="472.5" fill="#bcd9cb"/>
-  <g fill="none" stroke="#25251f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M553 169C610 167 626 227 680 225M553 188C607 186 623 246 680 244M553 207C608 205 624 265 680 263M553 226C610 224 627 284 680 282"/>
-    <path d="M624 228L632 238M610 228L618 238M627 263L635 273" stroke="#aa553f"/>
+  <rect width="900" height="472.5" fill="#cfe0f5"/>
+  <!-- The four QSPI data lines, clock and active-low chip select. -->
+  <g fill="none" stroke="#25251f" stroke-width="4.5" stroke-linecap="round">
+    <path aria-label="SCK" stroke="#86553c" d="M560.05 174.24 C619.47 182.59 620.00 230.82 675.46 223.03"/>
+    <path aria-label="IO0" d="M556.71 198.01 C616.13 206.36 621.95 244.69 677.41 236.89"/>
+    <path aria-label="IO1" d="M553.37 221.77 C612.79 230.12 623.90 258.55 679.35 250.76"/>
+    <path aria-label="CS#" stroke="#86553c" d="M550.03 245.54 C609.45 253.89 625.85 272.42 681.30 264.62"/>
+    <path aria-label="IO2" d="M546.69 269.31 C606.11 277.66 627.80 286.28 683.25 278.49"/>
+    <path aria-label="IO3" d="M543.35 293.07 C602.77 301.42 629.74 300.14 685.20 292.35"/>
   </g>
   <g transform="rotate(8 396 235)" stroke="#25251f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M275 67V94M311 67V94M347 67V94M383 67V94M419 67V94M455 67V94M491 67V94M527 67V94M275 374V404M311 374V404M347 374V404M383 374V404M419 374V404M455 374V404M491 374V404M527 374V404M226 120H252M226 153H252M226 186H252M226 219H252M226 252H252M226 285H252M226 318H252M226 351H252M550 120H577M550 153H577M550 252H577M550 285H577M550 318H577M550 351H577" fill="none"/>
+    <path d="M275 67V94M311 67V94M347 67V94M383 67V94M419 67V94M455 67V94M491 67V94M527 67V94M275 374V404M311 374V404M347 374V404M383 374V404M419 374V404M455 374V404M491 374V404M527 374V404M226 120H252M226 153H252M226 186H252M226 219H252M226 252H252M226 285H252M226 318H252M226 351H252M550 120H577M550 298H577M550 318H577M550 351H577" fill="none"/>
     <rect x="252" y="94" width="298" height="280" rx="12" fill="#cdc6f1"/>
     <rect x="298" y="140" width="205" height="183" rx="5" fill="#f5f0d8" stroke-width="4"/>
     <path d="M327 258H349L362 209L380 277L400 231L417 246H469M327 188H344M438 278H467" fill="none"/>
